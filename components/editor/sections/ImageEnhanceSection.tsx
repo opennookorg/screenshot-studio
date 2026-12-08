@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { useImageStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { RefreshIcon } from "hugeicons-react";
+import { RemoveBackgroundControl } from "./RemoveBackgroundControl";
 
 export function ImageEnhanceSection() {
   const {
@@ -42,6 +43,7 @@ export function ImageEnhanceSection() {
   return (
     <SectionWrapper title="Enhance" defaultOpen={false}>
       <div className="space-y-2">
+        <RemoveBackgroundControl />
         {controls.map(({ key, label, min, max, step, unit }) => (
           <Slider
             key={key}
