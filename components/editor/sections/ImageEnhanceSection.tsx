@@ -41,7 +41,7 @@ export function ImageEnhanceSection() {
   );
 
   return (
-    <SectionWrapper title="Enhance" defaultOpen={false}>
+    <SectionWrapper title="Enhance" defaultOpen={true}>
       <div className="space-y-2">
         <RemoveBackgroundControl />
         {controls.map(({ key, label, min, max, step, unit }) => (
