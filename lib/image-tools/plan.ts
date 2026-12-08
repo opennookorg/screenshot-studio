@@ -23,17 +23,22 @@ import type {
 import type { ResizeTemplateSelection } from "./resize-templates";
 import { BYTES_PER_KB } from "./size-limit";
 
-/** Every tool that produces a downloadable file, including the interactive one. */
-export type ToolEngineName = "compress" | "convert" | "resize" | "crop" | "rotate";
+/** Every tool that produces a downloadable file, including the interactive ones. */
+export type ToolEngineName =
+  | "compress"
+  | "convert"
+  | "resize"
+  | "crop"
+  | "rotate"
+  | "blur";
 
 /**
  * The tools driven by a shared settings panel over a batch queue.
  *
- * Crop is deliberately absent: it is a single-image, interactive tool with its
- * own drag state, and it builds its ProcessOptions directly rather than from a
- * ToolSettings object whose other six fields it would never use.
+ * Crop and blur are deliberately absent: they are single-image, interactive
+ * tools with their own drag state, and they build ProcessOptions directly.
  */
-export type BatchToolEngine = Exclude<ToolEngineName, "crop">;
+export type BatchToolEngine = Exclude<ToolEngineName, "crop" | "blur">;
 
 /**
  * Quality used when re-encoding is incidental to the operation (a resize, a
@@ -161,6 +166,7 @@ const ENGINE_SUFFIX: Record<ToolEngineName, string> = {
   resize: "resized",
   crop: "cropped",
   rotate: "rotated",
+  blur: "blurred",
 };
 
 /**

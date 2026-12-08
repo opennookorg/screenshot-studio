@@ -279,6 +279,7 @@ Standalone, single-purpose utilities. Each decodes, processes, and re-encodes th
 | Resize Image | ${BASE_URL}/resize-image | Exact pixels, percentage, or templates such as passport photos and social sizes, with an optional maximum file size |
 | Crop Image | ${BASE_URL}/crop-image | Drag a selection, type pixels, or draw a freehand shape for a transparent cutout |
 | Rotate Image | ${BASE_URL}/rotate-image | Quarter turns plus horizontal and vertical flips |
+| Blur Image | ${BASE_URL}/blur-image | Gaussian, mosaic, box, frosted glare, and solid redaction for regions or whole images |
 | PNG to JPG | ${BASE_URL}/png-to-jpg | Direct converter with a background colour for transparency |
 | JPG to PNG | ${BASE_URL}/jpg-to-png | Direct converter to a lossless format |
 | PNG to WebP | ${BASE_URL}/png-to-webp | Direct converter that keeps transparency |

@@ -43,6 +43,7 @@ const ACTION_LABEL: Record<ToolEngine, string> = {
   resize: "Resize",
   crop: "Crop",
   rotate: "Apply",
+  blur: "Blur",
 };
 
 const PANELS: Record<BatchToolEngine, React.ComponentType<PanelProps>> = {

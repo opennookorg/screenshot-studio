@@ -12,6 +12,8 @@ interface ToolDropzoneProps {
   multiple?: boolean;
   /** e.g. "PNG" on /png-to-jpg, so the prompt matches the page's promise. */
   sourceLabel?: string;
+  /** Optional subtitle override for single-image tools. */
+  detail?: string;
   /** Renders the slim "add more" bar instead of the full empty state. */
   compact?: boolean;
 }
@@ -20,6 +22,7 @@ export function ToolDropzone({
   onFiles,
   multiple = true,
   sourceLabel,
+  detail,
   compact = false,
 }: ToolDropzoneProps) {
   /**
@@ -81,9 +84,10 @@ export function ToolDropzone({
         active={isDragActive}
         title={isDragActive ? `Drop to add ${plural}` : `Drop ${plural} here`}
         detail={
-          multiple
+          detail ??
+          (multiple
             ? "Add one image or a whole batch, then pick your settings."
-            : "One image at a time, cropped at full resolution."
+            : "One image at a time, cropped at full resolution.")
         }
         action={`Choose ${plural}`}
         formats="PNG, JPG, WebP, and AVIF"
