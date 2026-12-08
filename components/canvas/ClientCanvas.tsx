@@ -79,6 +79,7 @@ function CanvasRenderer({ image }: { image: HTMLImageElement }) {
     setActiveAnnotationTool,
     // Blur
     blurRegions,
+    blurDefaults,
     addBlurRegion,
     updateBlurRegion,
     removeBlurRegion,
@@ -658,9 +659,13 @@ function CanvasRenderer({ image }: { image: HTMLImageElement }) {
             addBlurRegion({
               position: { x: rect.x, y: rect.y },
               size: { width: rect.w, height: rect.h },
-              blurAmount: 10,
+              blurAmount: blurDefaults.blurAmount,
               isVisible: true,
-              style: 'mosaic',
+              style: blurDefaults.style,
+              shape: blurDefaults.shape,
+              cornerRadius: blurDefaults.cornerRadius,
+              glare: blurDefaults.glare,
+              color: blurDefaults.color,
             });
           }}
         />
