@@ -91,12 +91,12 @@ const nextConfig: NextConfig = {
   // Permanent redirects for SEO (301)
   async redirects() {
     return [
-      // Enforce canonical www host so apex and www never split equity
+      // Enforce canonical www host with method-preserving 308 so apex API POSTs keep their method/body
       {
         source: "/:path*",
         has: [{ type: "host", value: "screenshot-studio.com" }],
         destination: "https://www.screenshot-studio.com/:path*",
-        statusCode: 301,
+        statusCode: 308,
       },
       // Retire duplicate /landing page in favor of canonical homepage
       {
