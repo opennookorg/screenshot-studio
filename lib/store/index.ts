@@ -109,15 +109,29 @@ export interface ImageOverlay {
   radius?: number;
 }
 
-export type BlurRegionStyle = 'blur' | 'mosaic';
+export type BlurRegionStyle = 'blur' | 'mosaic' | 'frosted' | 'box' | 'solid';
+export type BlurRegionShape = 'rectangle' | 'ellipse';
+
+export interface BlurRegionDefaults {
+  style: BlurRegionStyle;
+  shape: BlurRegionShape;
+  blurAmount: number;
+  cornerRadius: number;
+  glare: number;
+  color: string;
+}
 
 export interface BlurRegion {
   id: string;
   position: { x: number; y: number };
   size: { width: number; height: number };
-  blurAmount: number; // Mosaic block size when style is 'mosaic'
+  blurAmount: number; // Blur radius (blur/frosted/box) or block size (mosaic)
   isVisible: boolean;
   style?: BlurRegionStyle; // Missing on regions saved before mosaic existed; treated as 'blur'
+  shape?: BlurRegionShape; // Missing on older regions; treated as 'rectangle'
+  cornerRadius?: number; // Missing on older regions; treated as 4
+  glare?: number; // 0-100 glare/frost intensity for 'frosted' style (default 35)
+  color?: string; // Fill colour for 'solid' style (default '#0f172a')
 }
 
 export type AnnotationToolType = 'arrow' | 'curved-arrow' | 'rectangle' | 'circle' | 'line' | 'blur';
@@ -737,6 +751,8 @@ export interface ImageState {
 
   // Blur regions
   blurRegions: BlurRegion[];
+  blurDefaults: BlurRegionDefaults;
+  setBlurDefaults: (defaults: Partial<BlurRegionDefaults>) => void;
   addBlurRegion: (region: Omit<BlurRegion, 'id'>) => void;
   updateBlurRegion: (id: string, updates: Partial<BlurRegion>) => void;
   removeBlurRegion: (id: string) => void;
@@ -2142,6 +2158,19 @@ export const useImageStore = create<ImageState>()(
 
     // Blur regions
     blurRegions: [],
+    blurDefaults: {
+      style: 'mosaic',
+      shape: 'rectangle',
+      blurAmount: 14,
+      cornerRadius: 6,
+      glare: 35,
+      color: '#0f172a',
+    },
+    setBlurDefaults: (defaults) => {
+      set((state) => ({
+        blurDefaults: { ...state.blurDefaults, ...defaults },
+      }));
+    },
     addBlurRegion: (region) => {
       const id = `blur-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
       set((state) => ({

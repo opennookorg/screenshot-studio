@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useImageStore } from '@/lib/store';
-import type { AnnotationToolType, BlurRegionStyle } from '@/lib/store';
+import type { AnnotationToolType, BlurRegionShape, BlurRegionStyle } from '@/lib/store';
 import { SectionWrapper } from './SectionWrapper';
 import { cn } from '@/lib/utils';
 import { ColorPickerIcon, Delete02Icon } from 'hugeicons-react';
@@ -74,8 +74,18 @@ const TOOLS: { id: AnnotationToolType; label: string; svg: React.ReactNode }[] =
 
 const BLUR_STYLES: { id: BlurRegionStyle; label: string }[] = [
   { id: 'mosaic', label: 'Mosaic' },
-  { id: 'blur', label: 'Blur' },
+  { id: 'blur', label: 'Gaussian' },
+  { id: 'frosted', label: 'Frosted' },
+  { id: 'box', label: 'Box' },
+  { id: 'solid', label: 'Solid' },
 ];
+
+const BLUR_SHAPES: { id: BlurRegionShape; label: string }[] = [
+  { id: 'rectangle', label: 'Rect' },
+  { id: 'ellipse', label: 'Oval' },
+];
+
+const SOLID_REDACT_COLORS = ['#0f172a', '#000000', '#ffffff', '#334155', '#dc2626'];
 
 const COLORS = [
   { value: '#ef4444', name: 'Red' },
@@ -106,6 +116,8 @@ export function AnnotateSection() {
     setAnnotationDefaults,
     updateAnnotation,
     blurRegions,
+    blurDefaults,
+    setBlurDefaults,
     updateBlurRegion,
     removeBlurRegion,
     clearBlurRegions,
@@ -254,43 +266,231 @@ export function AnnotateSection() {
           </div>
         )}
 
-        {blurRegions.length > 0 && (
-          <div className="space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">Blur Regions</span>
-            {blurRegions.map((region, index) => (
-              <div
-                key={region.id}
-                className="space-y-2 py-1.5 px-2.5 rounded-md bg-foreground/[0.04] border border-foreground/10"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-muted-foreground shrink-0 w-8">#{index + 1}</span>
-                  <SegmentedControl
-                    size="sm"
-                    ariaLabel={`Region ${index + 1} style`}
-                    options={BLUR_STYLES}
-                    value={region.style ?? 'blur'}
-                    onChange={(style) => updateBlurRegion(region.id, { style: style as BlurRegionStyle })}
-                  />
+        {activeAnnotationTool === 'blur' && (
+          <div className="space-y-2.5 rounded-md border border-foreground/10 bg-foreground/[0.03] p-2.5">
+            <div className="space-y-1.5">
+              <span className="text-[11px] font-medium text-muted-foreground">Blur style</span>
+              <div className="grid grid-cols-3 gap-1">
+                {BLUR_STYLES.map((option) => (
                   <button
-                    onClick={() => removeBlurRegion(region.id)}
-                    className="p-1 text-muted-foreground hover:text-destructive transition-colors shrink-0 rounded hover:bg-destructive/10"
-                    title="Remove"
+                    key={option.id}
+                    type="button"
+                    onClick={() => setBlurDefaults({ style: option.id })}
+                    aria-pressed={blurDefaults.style === option.id}
+                    className={cn(
+                      'rounded px-2 py-1.5 text-[11px] font-medium transition-colors border',
+                      blurDefaults.style === option.id
+                        ? 'bg-foreground text-background border-foreground'
+                        : 'bg-foreground/[0.04] text-muted-foreground border-foreground/10 hover:text-foreground'
+                    )}
                   >
-                    <Delete02Icon size={12} />
+                    {option.label}
                   </button>
-                </div>
-                <Slider
-                  value={[region.blurAmount]}
-                  onValueChange={(v) =>
-                    updateBlurRegion(region.id, { blurAmount: v[0] })
-                  }
-                  min={2}
-                  max={30}
-                  step={1}
-                  valueDisplay={`${region.blurAmount}px`}
+                ))}
+              </div>
+            </div>
+
+            <SegmentedControl
+              size="sm"
+              ariaLabel="Default blur shape"
+              options={BLUR_SHAPES}
+              value={blurDefaults.shape}
+              onChange={(shape) => setBlurDefaults({ shape: shape as BlurRegionShape })}
+            />
+
+            {blurDefaults.style !== 'solid' && (
+              <Slider
+                value={[blurDefaults.blurAmount]}
+                onValueChange={(v) => setBlurDefaults({ blurAmount: v[0] })}
+                min={2}
+                max={60}
+                step={1}
+                label={blurDefaults.style === 'mosaic' ? 'Block size' : 'Blur radius'}
+                valueDisplay={`${blurDefaults.blurAmount}px`}
+              />
+            )}
+
+            {blurDefaults.style === 'frosted' && (
+              <Slider
+                value={[blurDefaults.glare]}
+                onValueChange={(v) => setBlurDefaults({ glare: v[0] })}
+                min={0}
+                max={100}
+                step={1}
+                label="Glare & frost"
+                valueDisplay={`${blurDefaults.glare}%`}
+              />
+            )}
+
+            {blurDefaults.style === 'solid' && (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {SOLID_REDACT_COLORS.map((swatch) => (
+                  <button
+                    key={swatch}
+                    type="button"
+                    onClick={() => setBlurDefaults({ color: swatch })}
+                    aria-label={`Solid color ${swatch}`}
+                    className={cn(
+                      'h-6 w-6 rounded border transition-transform hover:scale-105',
+                      blurDefaults.color.toLowerCase() === swatch
+                        ? 'ring-2 ring-foreground/60 ring-offset-1 ring-offset-background'
+                        : 'border-foreground/20'
+                    )}
+                    style={{ backgroundColor: swatch }}
+                  />
+                ))}
+                <input
+                  type="color"
+                  value={blurDefaults.color}
+                  onChange={(e) => setBlurDefaults({ color: e.target.value })}
+                  aria-label="Pick solid redaction color"
+                  className="h-6 w-8 cursor-pointer rounded border border-foreground/20 bg-transparent p-0.5"
                 />
               </div>
-            ))}
+            )}
+
+            {blurDefaults.shape === 'rectangle' && (
+              <Slider
+                value={[blurDefaults.cornerRadius]}
+                onValueChange={(v) => setBlurDefaults({ cornerRadius: v[0] })}
+                min={0}
+                max={64}
+                step={1}
+                label="Corner radius"
+                valueDisplay={`${blurDefaults.cornerRadius}px`}
+              />
+            )}
+          </div>
+        )}
+
+        {blurRegions.length > 0 && (
+          <div className="space-y-2">
+            <span className="text-xs font-medium text-muted-foreground">Blur Regions</span>
+            {blurRegions.map((region, index) => {
+              const regionStyle = region.style ?? 'blur';
+              const regionShape = region.shape ?? 'rectangle';
+              const regionCorner = region.cornerRadius ?? 4;
+              const regionGlare = region.glare ?? 35;
+              const regionColor = region.color ?? '#0f172a';
+
+              return (
+                <div
+                  key={region.id}
+                  className="space-y-2 py-2 px-2.5 rounded-md bg-foreground/[0.04] border border-foreground/10"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-muted-foreground">
+                      Region #{index + 1}
+                    </span>
+                    <button
+                      onClick={() => removeBlurRegion(region.id)}
+                      className="p-1 text-muted-foreground hover:text-destructive transition-colors shrink-0 rounded hover:bg-destructive/10"
+                      title="Remove"
+                    >
+                      <Delete02Icon size={12} />
+                    </button>
+                  </div>
+
+                  <SegmentedControl
+                    size="sm"
+                    ariaLabel={`Region ${index + 1} shape`}
+                    options={BLUR_SHAPES}
+                    value={regionShape}
+                    onChange={(shape) =>
+                      updateBlurRegion(region.id, { shape: shape as BlurRegionShape })
+                    }
+                  />
+
+                  <div className="grid grid-cols-3 gap-1">
+                    {BLUR_STYLES.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => updateBlurRegion(region.id, { style: option.id })}
+                        aria-pressed={regionStyle === option.id}
+                        className={cn(
+                          'rounded px-1.5 py-1 text-[10px] font-medium transition-colors border',
+                          regionStyle === option.id
+                            ? 'bg-foreground text-background border-foreground'
+                            : 'bg-background/60 text-muted-foreground border-foreground/10 hover:text-foreground'
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {regionStyle !== 'solid' && (
+                    <Slider
+                      value={[region.blurAmount]}
+                      onValueChange={(v) =>
+                        updateBlurRegion(region.id, { blurAmount: v[0] })
+                      }
+                      min={2}
+                      max={60}
+                      step={1}
+                      label={regionStyle === 'mosaic' ? 'Block' : 'Radius'}
+                      valueDisplay={`${region.blurAmount}px`}
+                    />
+                  )}
+
+                  {regionStyle === 'frosted' && (
+                    <Slider
+                      value={[regionGlare]}
+                      onValueChange={(v) =>
+                        updateBlurRegion(region.id, { glare: v[0] })
+                      }
+                      min={0}
+                      max={100}
+                      step={1}
+                      label="Glare"
+                      valueDisplay={`${regionGlare}%`}
+                    />
+                  )}
+
+                  {regionStyle === 'solid' && (
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {SOLID_REDACT_COLORS.map((swatch) => (
+                        <button
+                          key={swatch}
+                          type="button"
+                          onClick={() => updateBlurRegion(region.id, { color: swatch })}
+                          aria-label={`Region ${index + 1} color ${swatch}`}
+                          className={cn(
+                            'h-5 w-5 rounded border transition-transform hover:scale-105',
+                            regionColor.toLowerCase() === swatch
+                              ? 'ring-2 ring-foreground/60 ring-offset-1 ring-offset-background'
+                              : 'border-foreground/20'
+                          )}
+                          style={{ backgroundColor: swatch }}
+                        />
+                      ))}
+                      <input
+                        type="color"
+                        value={regionColor}
+                        onChange={(e) => updateBlurRegion(region.id, { color: e.target.value })}
+                        aria-label={`Pick color for region ${index + 1}`}
+                        className="h-5 w-7 cursor-pointer rounded border border-foreground/20 bg-transparent p-0.5"
+                      />
+                    </div>
+                  )}
+
+                  {regionShape === 'rectangle' && (
+                    <Slider
+                      value={[regionCorner]}
+                      onValueChange={(v) =>
+                        updateBlurRegion(region.id, { cornerRadius: v[0] })
+                      }
+                      min={0}
+                      max={64}
+                      step={1}
+                      label="Corners"
+                      valueDisplay={`${regionCorner}px`}
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 

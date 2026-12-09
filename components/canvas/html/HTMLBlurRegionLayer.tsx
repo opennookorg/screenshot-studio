@@ -170,13 +170,32 @@ function DraggableBlurRegion({
 
   if (!region.isVisible) return null;
 
-  const isMosaic = region.style === 'mosaic' && showMosaic;
+  const style = region.style ?? 'blur';
+  const shape = region.shape ?? 'rectangle';
+  const cornerRadius = region.cornerRadius ?? 4;
+  const glare = Math.max(0, Math.min(100, region.glare ?? 35)) / 100;
+  const solidColor = region.color ?? '#0f172a';
+  const isMosaic = style === 'mosaic' && showMosaic;
   const filterId = `mosaic-${region.id}`;
   const block = region.blurAmount;
   const sampleOffset = Math.floor(block / 2);
-  const backdropFilter = isMosaic
-    ? `blur(${block / 2}px) url(#${filterId})`
-    : `blur(${block}px)`;
+
+  let backdropFilter: string | undefined;
+  let background: string | undefined;
+  if (style === 'solid') {
+    background = solidColor;
+  } else if (style === 'frosted') {
+    backdropFilter = `blur(${block}px) saturate(140%)`;
+    const baseFrost = (glare * 0.22).toFixed(3);
+    const sheenPeak = (glare * 0.42).toFixed(3);
+    background = `linear-gradient(135deg, rgba(255,255,255,${baseFrost}) 0%, rgba(255,255,255,${sheenPeak}) 38%, rgba(255,255,255,${baseFrost}) 72%, rgba(255,255,255,${(glare * 0.14).toFixed(3)}) 100%)`;
+  } else if (style === 'box') {
+    backdropFilter = `blur(${Math.max(1, Math.round(block * 0.75))}px)`;
+  } else if (isMosaic) {
+    backdropFilter = `blur(${block / 2}px) url(#${filterId})`;
+  } else {
+    backdropFilter = `blur(${block}px)`;
+  }
 
   return (
     <div
@@ -191,10 +210,11 @@ function DraggableBlurRegion({
         height: `${region.size.height}px`,
         backdropFilter,
         WebkitBackdropFilter: backdropFilter,
+        background,
         cursor: isDragging ? 'grabbing' : 'grab',
         outline: isSelected ? '2px solid hsl(var(--primary) / 0.6)' : '1px dashed hsl(var(--primary) / 0.3)',
         outlineOffset: '0px',
-        borderRadius: '4px',
+        borderRadius: shape === 'ellipse' ? '9999px' : `${cornerRadius}px`,
         overflow: 'visible',
         pointerEvents: 'auto',
         userSelect: 'none',

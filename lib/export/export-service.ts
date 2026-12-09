@@ -139,15 +139,27 @@ function applyBlurRegionsToCanvas(
     const ry = region.position.y * scaleY;
     const rw = region.size.width * scaleX;
     const rh = region.size.height * scaleY;
-    const blurPx = region.blurAmount * Math.max(scaleX, scaleY);
+    const scaleMax = Math.max(scaleX, scaleY);
+    const blurPx = region.blurAmount * scaleMax;
+    const style = region.style ?? 'blur';
+    const shape = region.shape ?? 'rectangle';
+    const cornerPx = (region.cornerRadius ?? 4) * scaleMax;
     // A perfectly straight drag draws a zero-area region; drawing a 0x0 mosaic canvas would throw
     if (rw <= 0 || rh <= 0) continue;
 
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(rx, ry, rw, rh, 4 * Math.max(scaleX, scaleY));
+    if (shape === 'ellipse') {
+      ctx.ellipse(rx + rw / 2, ry + rh / 2, rw / 2, rh / 2, 0, 0, Math.PI * 2);
+    } else {
+      ctx.roundRect(rx, ry, rw, rh, cornerPx);
+    }
     ctx.clip();
-    if (region.style === 'mosaic' && mosaicCtx) {
+
+    if (style === 'solid') {
+      ctx.fillStyle = region.color ?? '#0f172a';
+      ctx.fillRect(rx, ry, rw, rh);
+    } else if (style === 'mosaic' && mosaicCtx) {
       const { columns, rows } = getMosaicGrid(rw, rh, blurPx);
       const coveredW = columns * blurPx;
       const coveredH = rows * blurPx;
@@ -158,6 +170,24 @@ function applyBlurRegionsToCanvas(
       mosaicCtx.drawImage(sourceCanvas, rx, ry, coveredW, coveredH, 0, 0, columns, rows);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(mosaicCanvas, rx, ry, coveredW, coveredH);
+    } else if (style === 'frosted') {
+      ctx.filter = `blur(${blurPx}px) saturate(140%)`;
+      ctx.drawImage(sourceCanvas, 0, 0);
+      ctx.filter = 'none';
+      const glare = Math.max(0, Math.min(100, region.glare ?? 35)) / 100;
+      if (glare > 0) {
+        const grad = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${glare * 0.22})`);
+        grad.addColorStop(0.38, `rgba(255, 255, 255, ${glare * 0.42})`);
+        grad.addColorStop(0.72, `rgba(255, 255, 255, ${glare * 0.22})`);
+        grad.addColorStop(1, `rgba(255, 255, 255, ${glare * 0.14})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(rx, ry, rw, rh);
+      }
+    } else if (style === 'box') {
+      ctx.filter = `blur(${Math.max(1, blurPx * 0.75)}px)`;
+      ctx.drawImage(sourceCanvas, 0, 0);
+      ctx.filter = 'none';
     } else {
       ctx.filter = `blur(${blurPx}px)`;
       ctx.drawImage(sourceCanvas, 0, 0);
