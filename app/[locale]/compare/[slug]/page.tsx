@@ -14,6 +14,7 @@ import {
 import { SectionTitle, ToolFaq, ToolHero } from "@/components/tools/ToolLayout";
 import { CARD_CLASS } from "@/components/tools/ui";
 import {
+  CLAIMS_CHECKED,
   comparisons,
   getComparison,
   getAllComparisonSlugs,
@@ -175,6 +176,8 @@ export default async function ComparisonPage({ params }: PageProps) {
         name: getComparisonTitle(data),
         description: data.metaDescription,
         url: pageUrl,
+        dateModified: CLAIMS_CHECKED,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: {
           "@type": "SoftwareApplication",
           name: "Screenshot Studio",

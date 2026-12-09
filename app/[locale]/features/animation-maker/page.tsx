@@ -10,9 +10,9 @@ import { gradientColors } from "@/lib/constants/gradient-colors";
 const PAGE_URL = `${SITE_URL}/features/animation-maker`;
 
 export const metadata: Metadata = {
-  title: "Free Screenshot Animation Maker",
+  title: "Free Screenshot Animation Maker (Ken Burns, 3D & MP4/GIF)",
   description:
-    "Create stunning animations from screenshots. Build slideshows with zoom, pan, and fade effects. Export to video or GIF. Free browser-based animation tool.",
+    "Animate screenshots into launch videos for Product Hunt, X, and landing pages. 20+ zoom, pan, Ken Burns, and 3D motion presets exported to MP4, WebM, or GIF in your browser. Free, no watermark.",
   keywords: [
     "animation maker",
     "screenshot animation",

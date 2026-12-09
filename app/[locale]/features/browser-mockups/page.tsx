@@ -9,9 +9,9 @@ import { gradientColors } from "@/lib/constants/gradient-colors";
 const PAGE_URL = `${SITE_URL}/features/browser-mockups`;
 
 export const metadata: Metadata = {
-  title: "Free Browser Mockup Generator",
+  title: "Free Browser Mockup Generator (Safari, Chrome & macOS Frames)",
   description:
-    "Free browser mockup generator. Add Safari and Chrome frames to screenshots with light and dark modes, custom URL bar, and 3D perspective. No signup required.",
+    "Add realistic Safari, Chrome, Arc, and macOS traffic-lights window frames to screenshots in light or dark mode, with custom URL bar and 3D tilt. Free, no signup, no watermark.",
   keywords: [
     "browser mockup generator",
     "safari browser mockup",

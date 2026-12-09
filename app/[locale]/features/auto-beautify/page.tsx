@@ -219,7 +219,7 @@ export default function AutoBeautifyPage() {
       alternativesIntro="Most beautifiers make you pick from fixed templates. Auto Beautify starts from your own screenshot's colours, then leaves every control open for fine-tuning."
       alternativeSlugs={["shots-so", "pika-style", "xnapper", "screely"]}
       guideLinks={[
-        { href: "/guides/how-to-beautify-screenshots", label: "How to make screenshots look professional" },
+        { href: "/guides/best-free-screenshot-editors-no-watermark", label: "Best free screenshot editors with no watermark" },
         { href: "/guides/best-free-shots-so-alternatives", label: "Best free Shots.so alternatives" },
       ]}
       faqs={faqs}

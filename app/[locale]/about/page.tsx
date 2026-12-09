@@ -5,6 +5,8 @@ import { Footer } from "@/components/landing/Footer";
 import { CHANGELOG, LATEST_VERSION } from "@/lib/seo/changelog";
 import { CLAIMS_CHECKED_LABEL, comparisons } from "@/lib/seo/comparisons";
 import { GUIDES_UPDATED_LABEL, HOW_TO_UPDATED, formatGuideDate, guides } from "@/lib/seo/guides";
+import { PERSON_ID } from "@/lib/seo/json-ld";
+import { SITE_URL } from "@/lib/seo/metadata";
 import { PRODUCT_FACTS, atLeast } from "@/lib/seo/product-facts";
 import { TOOLS } from "@/lib/seo/tools";
 
@@ -62,8 +64,36 @@ const offerings = [
 const latestRelease = CHANGELOG[0];
 
 export default function AboutPage() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+        ],
+      },
+      {
+        "@type": "AboutPage",
+        "@id": `${SITE_URL}/about#page`,
+        url: `${SITE_URL}/about`,
+        name: "About Screenshot Studio",
+        description:
+          "About Screenshot Studio by OpenNook—the free, open-source (Apache 2.0) browser screenshot editor, mockup maker, and local image toolkit created by Kartik Labhshetwar.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        mainEntity: { "@id": PERSON_ID },
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Navigation />
 
       <main className="mx-auto max-w-3xl flex-1 px-6 pb-16 pt-28 sm:pb-24">

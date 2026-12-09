@@ -255,6 +255,40 @@ function HowToBody({ guide }: { guide: HowToGuide }): React.JSX.Element {
               {paragraph}
             </p>
           ))}
+          {section.table ? (
+            <div className="mt-5 overflow-x-auto rounded-2xl ring-1 ring-inset ring-border">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                <thead className="bg-foreground/[0.03]">
+                  <tr>
+                    {section.table.headers.map((header) => (
+                      <th
+                        key={header}
+                        scope="col"
+                        className={`${EYEBROW} px-4 py-3 font-normal`}
+                        style={{ fontFamily: MONO }}
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr key={row[0]} className="border-t border-border align-top">
+                      <th scope="row" className="px-4 py-3.5 font-medium text-foreground">
+                        {row[0]}
+                      </th>
+                      {row.slice(1).map((cell, idx) => (
+                        <td key={`${row[0]}-${idx}`} className="px-4 py-3.5 text-foreground/75">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
           {section.bullets ? (
             <ul
               className={`mt-4 flex list-disc flex-col gap-2.5 pl-5 marker:text-muted-foreground/60 ${PROSE}`}

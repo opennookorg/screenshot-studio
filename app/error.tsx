@@ -58,7 +58,7 @@ export default function Error({
           <Link href="/editor" className={secondaryCtaClassName}>
             Open editor
           </Link>
-          <Link href="/landing" className={secondaryCtaClassName}>
+          <Link href="/" className={secondaryCtaClassName}>
             Homepage
           </Link>
         </div>

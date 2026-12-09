@@ -1,7 +1,9 @@
 import { defineRouting } from "next-intl/routing";
 
-export const locales = [
-  "en",
+export const locales = ["en"] as const;
+
+/** Previously exposed untranslated locale prefixes, now 301-redirected to English canonical URLs. */
+export const retiredLocales = [
   "es",
   "fr",
   "de",
@@ -11,17 +13,12 @@ export const locales = [
   "zh",
 ] as const;
 
+export const allKnownLocales = [...locales, ...retiredLocales] as const;
+
 export type Locale = (typeof locales)[number];
 
 export const localeNames: Record<Locale, string> = {
   en: "English",
-  es: "Espanol",
-  fr: "Francais",
-  de: "Deutsch",
-  ja: "Japanese",
-  pt: "Portugues",
-  ko: "Korean",
-  zh: "Chinese",
 };
 
 export const routing = defineRouting({

@@ -27,6 +27,7 @@ export function getFounderSchema() {
     sameAs: [
       "https://x.com/code_kartik",
       "https://github.com/KartikLabhshetwar",
+      "https://peerlist.io/code_kartik",
     ],
   };
 }
@@ -36,6 +37,7 @@ export function getOrganizationSchema() {
     "@type": "Organization",
     "@id": `${BASE_URL}/#organization`,
     name: "Screenshot Studio",
+    alternateName: ["Screenshot Studio by OpenNook", "screenshot-studio.com"],
     url: BASE_URL,
     logo: {
       "@type": "ImageObject",
@@ -46,6 +48,7 @@ export function getOrganizationSchema() {
     sameAs: [
       "https://github.com/opennookorg/screenshot-studio",
       "https://x.com/screenshotstdio",
+      "https://peerlist.io/code_kartik/project/screenshot-studio",
     ],
     founder: { "@id": PERSON_ID },
     member: [
@@ -66,16 +69,7 @@ export function getOrganizationSchema() {
         contactType: "customer support",
         email: "kartik.labhshetwar@gmail.com",
         url: `${BASE_URL}/contact`,
-        availableLanguage: [
-          "English",
-          "Spanish",
-          "French",
-          "German",
-          "Japanese",
-          "Portuguese",
-          "Korean",
-          "Chinese",
-        ],
+        availableLanguage: ["English"],
       },
       {
         "@type": "ContactPoint",
@@ -85,7 +79,9 @@ export function getOrganizationSchema() {
       },
     ],
     description:
-      "Free, open-source screenshot editor with backgrounds, browser mockups, 3D effects, animations, and video export.",
+      "Free, open-source (Apache 2.0) browser-based screenshot editor, mockup maker, and local image toolkit at www.screenshot-studio.com by OpenNook.",
+    disambiguatingDescription:
+      "Open-source web application at www.screenshot-studio.com by OpenNook (opennookorg/screenshot-studio) for editing, beautifying, framing, and animating screenshots in the browser—distinct from paid iOS App Store screenshot apps.",
   };
 }
 
@@ -95,6 +91,7 @@ export function getWebSiteSchema() {
     "@id": `${BASE_URL}/#website`,
     url: BASE_URL,
     name: "Screenshot Studio",
+    alternateName: ["Screenshot Studio by OpenNook", "screenshot-studio.com"],
     publisher: {
       "@id": `${BASE_URL}/#organization`,
     },
@@ -107,10 +104,16 @@ export function getSoftwareApplicationSchema() {
     "@type": "SoftwareApplication",
     "@id": `${BASE_URL}/#application`,
     name: "Screenshot Studio",
+    alternateName: "Screenshot Studio by OpenNook",
     url: BASE_URL,
     applicationCategory: "DesignApplication",
     applicationSubCategory: "Screenshot Editor",
     operatingSystem: "Any (Web Browser)",
+    isAccessibleForFree: true,
+    description:
+      "Free, open-source browser screenshot editor and mockup maker with backgrounds, browser and device frames, 3D effects, animations, video export, and local image tools. No signup or watermark.",
+    disambiguatingDescription:
+      "Free open-source web screenshot editor and mockup generator at www.screenshot-studio.com (Apache 2.0), maintained by OpenNook—distinct from commercial iOS App Store screenshot apps.",
     softwareHelp: {
       "@type": "CreativeWork",
       name: "Screenshot Studio API Documentation",
@@ -127,16 +130,20 @@ export function getSoftwareApplicationSchema() {
     author: { "@id": PERSON_ID },
     publisher: { "@id": `${BASE_URL}/#organization` },
     license: "https://www.apache.org/licenses/LICENSE-2.0",
+    sameAs: ["https://github.com/opennookorg/screenshot-studio"],
     featureList: [
       `${atLeast(PRODUCT_FACTS.backgrounds)} gradient, mesh, and solid backgrounds`,
       `${BROWSER_MOCKUPS.join(" and ")} browser mockups (light and dark)`,
       `${WINDOW_FRAMES.join(", ")} window frames`,
       `${IMAGE_FRAMES.join(", ")} image frames`,
+      "One-click Auto Beautify from screenshot colours",
       "3D perspective transforms",
       `${atLeast(PRODUCT_FACTS.animationPresets)} animation presets with keyframe editor`,
-      `Video export (${VIDEO_EXPORT_FORMATS.join(", ")})`,
+      `Video export (${VIDEO_EXPORT_FORMATS.join(", ")}) via browser FFmpeg WASM`,
       `Text and image overlays with ${PRODUCT_FACTS.fonts} Google Fonts`,
       `${PRODUCT_FACTS.codeThemes} code-snippet themes`,
+      "On-device AI background remover (WebGPU/WASM)",
+      "Local image compression, conversion (PNG/JPG/WebP/AVIF), resize, freehand crop, and blur/redaction",
       `High-res ${IMAGE_EXPORT_FORMATS.join("/")} export up to ${PRODUCT_FACTS.maxExportScale}x scale`,
       "No signup required",
       "No watermarks",

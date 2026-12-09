@@ -13,25 +13,24 @@ import {
   guideCover,
   guideShortTitle,
   guides,
-  type HowToGuide,
 } from "@/lib/seo/guides";
 import { buildCollectionJsonLd } from "@/lib/seo/json-ld";
 import { OG_DEFAULTS } from "@/lib/seo/metadata";
 
-const TITLE = "Screenshot Editing Guides and Tool Roundups";
+const TITLE = "Screenshot Guides, Size Specs, and Tool Roundups";
 const DESCRIPTION =
-  "Step-by-step guides to editing, annotating, blurring, and beautifying screenshots, plus honest roundups of the best free screenshot editors, mockup generators, and alternatives.";
+  "Honest roundups of the best free screenshot editors, mockup generators, and code-to-image tools, plus exact 2026 screenshot sizes for Instagram and the App Store.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
-    "how to edit a screenshot",
-    "screenshot editing guide",
     "best free screenshot editor",
     "best free mockup generator",
     "shots.so alternatives",
     "screely alternatives",
+    "app store screenshot sizes",
+    "instagram screenshot size",
   ],
   openGraph: {
     ...OG_DEFAULTS,
@@ -44,23 +43,8 @@ export const metadata: Metadata = {
   },
 };
 
-const FEATURED_SLUG = "how-to-edit-screenshot-online";
-
-const TOPICS: Record<HowToGuide["topic"], { title: string; description: string }> = {
-  markup: {
-    title: "Mark up a screenshot",
-    description: "Add text, arrows, and blur so the point is clear at a glance.",
-  },
-  present: {
-    title: "Make it look polished",
-    description: "Backgrounds, browser frames, device mockups, 3D, and motion.",
-  },
-  publish: {
-    title: "Capture and share",
-    description: "Take the screenshot, then size it right for every platform.",
-  },
-};
-
+const FEATURED_SLUG = "best-free-screenshot-editors-no-watermark";
+const REFERENCE_ID = "reference";
 const ROUNDUP_ID = "roundups";
 
 export default function GuidesHubPage() {
@@ -70,17 +54,15 @@ export default function GuidesHubPage() {
     DESCRIPTION,
     guides.map((guide) => ({ name: guide.title, url: `/guides/${guide.slug}` })),
   );
-  const howTos = guides.filter((guide) => guide.kind === "how-to");
+  const referenceGuides = guides.filter((guide) => guide.kind === "how-to");
   const roundups = guides.filter((guide) => guide.kind === "roundup");
-  const featured = howTos.find((guide) => guide.slug === FEATURED_SLUG) ?? howTos[0];
-  const topics = (Object.keys(TOPICS) as HowToGuide["topic"][]).map((id) => ({
-    id,
-    ...TOPICS[id],
-    guides: howTos.filter((guide) => guide.topic === id && guide !== featured),
-  }));
+  const featured =
+    guides.find((guide) => guide.slug === FEATURED_SLUG) ?? roundups[0] ?? guides[0];
+  const remainingRoundups = roundups.filter((guide) => guide.slug !== featured.slug);
+
   const jumpLinks = [
-    ...topics.map((topic) => ({ href: `#${topic.id}`, label: topic.title })),
     { href: `#${ROUNDUP_ID}`, label: "Tool roundups" },
+    { href: `#${REFERENCE_ID}`, label: "Sizes & capture specs" },
   ];
 
   return (
@@ -111,9 +93,9 @@ export default function GuidesHubPage() {
                 Screenshot guides
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Practical how-tos for editing, annotating, and presenting
-                screenshots, plus honest roundups of the tools people compare,
-                including where Screenshot Studio falls short.
+                Honest tool roundups with verified pricing and limits—including
+                where Screenshot Studio falls short—plus quick reference guides
+                for screenshot dimensions, shortcuts, and clean X post captures.
               </p>
             </div>
             <nav aria-label="Guide topics" className="flex flex-wrap gap-2">
@@ -148,7 +130,7 @@ export default function GuidesHubPage() {
                 className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground"
                 style={{ fontFamily: MONO }}
               >
-                Start here · {guideFacts(featured)}
+                Featured · {guideFacts(featured)}
               </span>
               <span
                 className="text-2xl font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-3xl"
@@ -169,28 +151,6 @@ export default function GuidesHubPage() {
             </span>
           </Link>
 
-          {topics.map((topic) => (
-            <section
-              key={topic.id}
-              id={topic.id}
-              className="grid scroll-mt-28 gap-4 border-t border-border pt-10 lg:grid-cols-[18rem_1fr] lg:gap-16"
-            >
-              <div className="lg:sticky lg:top-28 lg:self-start">
-                <SectionTitle>{topic.title}</SectionTitle>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  {topic.description}
-                </p>
-              </div>
-              <ul className="-my-4 flex flex-col divide-y divide-border/70">
-                {topic.guides.map((guide) => (
-                  <li key={guide.slug}>
-                    <GuideRow guide={guide} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-
           <section id={ROUNDUP_ID} className="scroll-mt-28 border-t border-border pt-10">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
               <div>
@@ -209,20 +169,35 @@ export default function GuidesHubPage() {
                 <ArrowRight01Icon aria-hidden="true" className="size-3.5" />
               </Link>
             </div>
-            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
-              {roundups.map((guide, index) => (
+            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {remainingRoundups.map((guide) => (
                 <GuideCard
                   key={guide.slug}
                   guide={guide}
-                  sizes={
-                    index < 2
-                      ? "(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
-                      : "(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
-                  }
-                  className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+                  sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw"
                 />
               ))}
             </div>
+          </section>
+
+          <section
+            id={REFERENCE_ID}
+            className="grid scroll-mt-28 gap-4 border-t border-border pt-10 lg:grid-cols-[18rem_1fr] lg:gap-16"
+          >
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionTitle>Sizes &amp; capture specs</SectionTitle>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Exact pixel dimensions, OS clipboard shortcuts, and clean X post
+                capture specs.
+              </p>
+            </div>
+            <ul className="-my-4 flex flex-col divide-y divide-border/70">
+              {referenceGuides.map((guide) => (
+                <li key={guide.slug}>
+                  <GuideRow guide={guide} />
+                </li>
+              ))}
+            </ul>
           </section>
 
           <CtaBand

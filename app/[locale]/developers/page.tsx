@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Navigation } from "@/components/landing/Navigation";
 import { Footer } from "@/components/landing/Footer";
-import { OG_DEFAULTS } from "@/lib/seo/metadata";
+import { OG_DEFAULTS, SITE_URL } from "@/lib/seo/metadata";
 import {
   INTER,
   cardSurface,
@@ -11,9 +11,9 @@ import {
 } from "@/lib/seo/docs-shared";
 
 export const metadata: Metadata = {
-  title: "Screenshot Studio Developer Portal",
+  title: "Free Website Screenshot API & Developer Portal (No API Key)",
   description:
-    "Developer portal for Screenshot Studio: API docs, OpenAPI 3.1 spec, authentication, rate limits, quickstart requests, and the open-source repository.",
+    "Free public website screenshot API with no API key required, plus OpenAPI 3.1 spec, Markdown content negotiation, llms.txt, and Apache 2.0 open-source repo.",
   keywords: [
     "Screenshot Studio developers",
     "Screenshot Studio developer portal",
@@ -104,8 +104,34 @@ const QUICKSTART = [
 ];
 
 export default function DevelopersPage() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Developers", item: `${SITE_URL}/developers` },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        name: "Free Website Screenshot API & Developer Portal",
+        description:
+          "Free public website screenshot API with no API key required, OpenAPI 3.1 spec, Markdown content negotiation, and Apache 2.0 source code.",
+        url: `${SITE_URL}/developers`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Navigation />
 
       <main className="mx-auto max-w-3xl flex-1 px-6 pb-16 pt-28 sm:pb-24">

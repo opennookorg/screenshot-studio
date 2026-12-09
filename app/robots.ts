@@ -1,176 +1,90 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo/metadata";
 
+/**
+ * Paths excluded from crawling across all allowed user agents.
+ * Note: /_next/static/ is intentionally NOT disallowed so Googlebot and other
+ * rendering crawlers can fetch JS/CSS/fonts; next.config.ts sends
+ * X-Robots-Tag: noindex, nofollow on /_next/static/* so chunks are never indexed as pages.
+ */
+const DISALLOW_PATHS = [
+  "/api/",
+  "/svc/",
+  "/static/",
+  "/cdn-cgi/",
+  "/_next/data/",
+];
+
+const ALLOWED_CRAWLERS = [
+  // Major search engines
+  "Googlebot",
+  "Mediapartners-Google",
+  "AdsBot-Google",
+  "Bingbot",
+  "Yandex",
+  "Baiduspider",
+  "NaverBot",
+  // AI answer engine crawlers (AEO/GEO — allow for citation visibility)
+  "GPTBot",
+  "ChatGPT-User",
+  "OAI-SearchBot",
+  "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
+  "Claude-Web",
+  "anthropic-ai",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot",
+  "Applebot-Extended",
+  "DeepSeekBot",
+  "MistralAI-User",
+  "cohere-ai",
+  "meta-externalagent",
+  "meta-externalfetcher",
+  "Amazonbot",
+  "ora-agent",
+  "DuckAssistBot",
+  "YouBot",
+];
+
+const SEO_TOOLBAR_BOTS = ["AhrefsBot", "SemrushBot", "DataForSeoBot"];
+
+const BLOCKED_CRAWLERS = [
+  "MJ12bot",
+  "DotBot",
+  "BLEXBot",
+  "PetalBot",
+  "MegaIndex",
+  "Bytespider",
+];
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = SITE_URL;
 
   return {
     rules: [
-      // Default: allow everything except internal paths
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/static/", "/svc/"],
+        disallow: DISALLOW_PATHS,
       },
-      // Major search engines — explicit allow
-      {
-        userAgent: "Googlebot",
+      ...ALLOWED_CRAWLERS.map((userAgent) => ({
+        userAgent,
         allow: "/",
-      },
-      {
-        userAgent: "Mediapartners-Google",
+        disallow: DISALLOW_PATHS,
+      })),
+      ...SEO_TOOLBAR_BOTS.map((userAgent) => ({
+        userAgent,
         allow: "/",
-      },
-      {
-        userAgent: "AdsBot-Google",
-        allow: "/",
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-      },
-      {
-        userAgent: "Yandex",
-        allow: "/",
-      },
-      {
-        userAgent: "Baiduspider",
-        allow: "/",
-      },
-      {
-        userAgent: "NaverBot",
-        allow: "/",
-      },
-      // AI answer engine crawlers (AEO/GEO — allow for citation visibility)
-      {
-        userAgent: "GPTBot",
-        allow: "/",
-      },
-      {
-        userAgent: "ChatGPT-User",
-        allow: "/",
-      },
-      {
-        userAgent: "ClaudeBot",
-        allow: "/",
-      },
-      {
-        userAgent: "anthropic-ai",
-        allow: "/",
-      },
-      {
-        userAgent: "PerplexityBot",
-        allow: "/",
-      },
-      {
-        userAgent: "Google-Extended",
-        allow: "/",
-      },
-      {
-        userAgent: "Applebot",
-        allow: "/",
-      },
-      {
-        userAgent: "Applebot-Extended",
-        allow: "/",
-      },
-      {
-        userAgent: "OAI-SearchBot",
-        allow: "/",
-      },
-      {
-        userAgent: "Claude-User",
-        allow: "/",
-      },
-      {
-        userAgent: "Claude-SearchBot",
-        allow: "/",
-      },
-      {
-        userAgent: "Claude-Web",
-        allow: "/",
-      },
-      {
-        userAgent: "Perplexity-User",
-        allow: "/",
-      },
-      {
-        userAgent: "DeepSeekBot",
-        allow: "/",
-      },
-      {
-        userAgent: "MistralAI-User",
-        allow: "/",
-      },
-      {
-        userAgent: "cohere-ai",
-        allow: "/",
-      },
-      {
-        userAgent: "meta-externalagent",
-        allow: "/",
-      },
-      {
-        userAgent: "meta-externalfetcher",
-        allow: "/",
-      },
-      {
-        userAgent: "Amazonbot",
-        allow: "/",
-      },
-      {
-        userAgent: "ora-agent",
-        allow: "/",
-      },
-      {
-        userAgent: "DuckAssistBot",
-        allow: "/",
-      },
-      {
-        userAgent: "YouBot",
-        allow: "/",
-      },
-      // SEO toolbars: crawled so the site stays visible in link-intersect tooling
-      {
-        userAgent: "AhrefsBot",
-        allow: "/",
+        disallow: DISALLOW_PATHS,
         crawlDelay: 10,
-      },
-      {
-        userAgent: "SemrushBot",
-        allow: "/",
-        crawlDelay: 10,
-      },
-      {
-        userAgent: "DataForSeoBot",
-        allow: "/",
-        crawlDelay: 10,
-      },
-      // Block aggressive/wasteful crawlers
-      {
-        userAgent: "MJ12bot",
+      })),
+      ...BLOCKED_CRAWLERS.map((userAgent) => ({
+        userAgent,
         disallow: "/",
-      },
-      {
-        userAgent: "DotBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "BLEXBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "PetalBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "MegaIndex",
-        disallow: "/",
-      },
-      {
-        userAgent: "Bytespider",
-        disallow: "/",
-      },
+      })),
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };

@@ -50,6 +50,12 @@ const resourceGroups = [
         icon: Edit02Icon,
       },
       {
+        label: "Auto Beautify",
+        description: "Style any screenshot in one click",
+        href: "/features/auto-beautify",
+        icon: PaintBoardIcon,
+      },
+      {
         label: "Code Images",
         description: "Polished images of code snippets",
         href: "/code",
@@ -114,10 +120,10 @@ const resourceGroups = [
 
 const featuredGuide = {
   eyebrow: "Featured guide",
-  title: "Make any screenshot look professional",
-  href: "/guides/how-to-beautify-screenshots",
-  description: "Backgrounds, shadows, and frames in under a minute.",
-  cover: "/guide-covers/how-to-beautify-screenshots.webp",
+  title: "Best free screenshot editors (no watermark)",
+  href: "/guides/best-free-screenshot-editors-no-watermark",
+  description: "Honest comparison of 9 free screenshot editors with verified limits.",
+  cover: "/guide-covers/best-free-screenshot-editors-no-watermark.webp",
 };
 
 const SCROLL_COMPACT_AT = 10;
@@ -255,7 +261,7 @@ export function Navigation({
         transition={{ duration: 0.3 }}
       >
         <Link
-          href="/landing"
+          href="/"
           className="col-start-1 flex min-w-0 items-center gap-2.5 justify-self-start"
         >
           <Image

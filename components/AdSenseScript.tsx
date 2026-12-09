@@ -1,12 +1,12 @@
 import Script from "next/script";
-import { locales } from "@/i18n/routing";
+import { allKnownLocales } from "@/i18n/routing";
 
 export const ADSENSE_CLIENT = "ca-pub-8704843786311642";
 
 export const AD_FREE_ROUTES = ["/editor", "/code", "/tweet", "/store-screenshots"];
 
 const AD_FREE_PATH = new RegExp(
-  `^(/(${locales.join("|")}))?(${AD_FREE_ROUTES.join("|")})/?$`
+  `^(/(${allKnownLocales.join("|")}))?(${AD_FREE_ROUTES.join("|")})/?$`
 );
 
 /** True for editor workspaces, with or without a locale prefix, where ads must never appear. */

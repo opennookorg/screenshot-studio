@@ -8,10 +8,10 @@ import {
 } from "@/lib/seo/product-facts";
 
 /** The date every tool detail in the roundup guides was last checked against the vendor's own site. */
-export const GUIDES_UPDATED = "2026-09-24";
+export const GUIDES_UPDATED = "2026-12-09";
 
-/** The date the how-to guides were last checked against the editor. */
-export const HOW_TO_UPDATED = "2026-09-27";
+/** The date the reference guides were last checked against the editor. */
+export const HOW_TO_UPDATED = "2026-12-09";
 
 export function formatGuideDate(isoDate: string): string {
   return new Date(isoDate).toLocaleDateString("en-US", {
@@ -54,12 +54,22 @@ export interface GuideLink {
   label: string;
 }
 
+export interface GuideTable {
+  headers: string[];
+  rows: string[][];
+}
+
 export interface HowToGuide extends GuideBase {
   kind: "how-to";
-  topic: "markup" | "present" | "publish";
+  topic: "publish";
   cta: GuideLink;
   steps: { title: string; body: string }[];
-  sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+    table?: GuideTable;
+  }[];
   related: GuideLink[];
 }
 

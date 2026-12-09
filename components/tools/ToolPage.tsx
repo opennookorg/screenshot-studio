@@ -75,6 +75,35 @@ export function ToolPage({ tool }: ToolPageProps) {
                   <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                     {section.body}
                   </p>
+                  {section.table ? (
+                    <div className="mt-4 overflow-x-auto rounded-2xl ring-1 ring-inset ring-border">
+                      <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+                        <thead className="bg-foreground/[0.03] text-xs uppercase tracking-wider text-muted-foreground">
+                          <tr>
+                            {section.table.headers.map((header) => (
+                              <th key={header} scope="col" className="px-4 py-3 font-medium">
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row) => (
+                            <tr key={row[0]} className="border-t border-border align-top">
+                              <th scope="row" className="px-4 py-3 font-medium text-foreground">
+                                {row[0]}
+                              </th>
+                              {row.slice(1).map((cell, idx) => (
+                                <td key={`${row[0]}-${idx}`} className="px-4 py-3 text-muted-foreground">
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </section>
               ))}
             </div>

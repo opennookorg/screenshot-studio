@@ -36,11 +36,11 @@ const guideRows = guides
 
 export const llmsTxt = `# Screenshot Studio
 
-> Free, open-source browser-based screenshot editor. Transform plain screenshots into professional graphics with backgrounds, browser mockups, 3D effects, animations, and video export. No signup, no watermarks.
+> Free, open-source (Apache 2.0) browser-based screenshot editor, mockup maker, and local image toolkit by OpenNook (https://www.screenshot-studio.com). Distinct from paid iOS App Store screenshot apps. No signup, no watermarks.
 
 ## Overview
 
-Screenshot Studio is a client-side image editor: imported images are not uploaded to edit them, and only export compression round-trips the finished image through the server without storing it. It is the best free alternative to Pika Style, Shots.so, and CleanShot X.
+Screenshot Studio (by OpenNook, GitHub: https://github.com/opennookorg/screenshot-studio) is a free, open-source browser screenshot editor and local image toolkit. Imported images are edited in the browser without uploading them; optional export compression round-trips the finished image through the server without storing it. It is a free, open-source web alternative to Shots.so, Pika Style, Screely, Xnapper, CleanShot X, Carbon, Ray.so, and remove.bg.
 
 ## Key Features
 
@@ -70,10 +70,10 @@ ${primaryToolLines}
 
 - Start (choose a tool): ${BASE_URL}/
 - Screenshot Editor: ${BASE_URL}/editor
-- Product overview: ${BASE_URL}/landing
 - Free Screenshot Editor: ${BASE_URL}/free-screenshot-editor
-- App Store Screenshot Maker: ${BASE_URL}/store-screenshots
+- App Store & Google Play Screenshot Maker: ${BASE_URL}/store-screenshots
 - Code to Image: ${BASE_URL}/code
+- Tweet to Image: ${BASE_URL}/tweet
 - Mockup Generator: ${BASE_URL}/mockup-generator
 - Image Tools Hub: ${BASE_URL}/tools
 - Remove Background: ${BASE_URL}/remove-background
@@ -114,9 +114,9 @@ The Screenshot Studio API is public and needs no API key, token, or account. Eve
 
 No official CLI tool and no MCP server are published yet. Use the HTTP API described at ${BASE_URL}/docs.
 
-## Internationalization
+## Language
 
-Available in 8 languages: English (default), Spanish (/es), French (/fr), German (/de), Japanese (/ja), Portuguese (/pt), Korean (/ko), Chinese (/zh).
+English (${BASE_URL}). Previously exposed untranslated locale prefixes (/es, /fr, /de, /ja, /pt, /ko, /zh) permanently redirect (301) to the canonical English URLs.
 
 ## Comparison Pages
 
@@ -262,8 +262,10 @@ Built as a free alternative to paid tools like Pika Style, Shots.so, and CleanSh
 |------|-----|-------------|
 | Start | ${BASE_URL}/ | Choose the screenshot editor, code images, App Store screenshots, or image tools |
 | Screenshot Editor | ${BASE_URL}/editor | Main canvas editor for creating designs |
-| Landing | ${BASE_URL}/landing | Product landing page with overview |
-| Free Screenshot Editor | ${BASE_URL}/free-screenshot-editor | SEO landing page for free editor |
+| Free Screenshot Editor | ${BASE_URL}/free-screenshot-editor | Free browser editor for text, arrows, blur, and styling |
+| App Store Screenshot Maker | ${BASE_URL}/store-screenshots | 1320x2868 iPhone 6.9-inch store screenshot builder with 6 templates |
+| Code to Image | ${BASE_URL}/code | Syntax-highlighted code screenshots with ${PRODUCT_FACTS.codeThemes} themes |
+| Tweet to Image | ${BASE_URL}/tweet | Clean light/dark card images from any public X post URL |
 | Mockup Generator | ${BASE_URL}/mockup-generator | iPhone, MacBook, and Apple Watch mockups with 3D angles and multi-device layouts |
 | Image Tools Hub | ${BASE_URL}/tools | Index of the standalone image utilities |
 | Remove Background | ${BASE_URL}/remove-background | On-device AI background remover that exports a transparent PNG |
@@ -326,22 +328,9 @@ ${guideRows}
 | Terms & Conditions | ${BASE_URL}/terms | Usage terms |
 | Changelog | ${BASE_URL}/changelog | Release notes and updates |
 
-## Internationalization
+## Entity Disambiguation
 
-Screenshot Studio is available in 8 languages with subpath routing:
-
-| Language | Prefix | Example |
-|----------|--------|---------|
-| English (default) | / | ${BASE_URL}/about |
-| Spanish | /es | ${BASE_URL}/es/about |
-| French | /fr | ${BASE_URL}/fr/about |
-| German | /de | ${BASE_URL}/de/about |
-| Japanese | /ja | ${BASE_URL}/ja/about |
-| Portuguese | /pt | ${BASE_URL}/pt/about |
-| Korean | /ko | ${BASE_URL}/ko/about |
-| Chinese | /zh | ${BASE_URL}/zh/about |
-
-Locale detection: URL path > cookie > Accept-Language header > default (English).
+Screenshot Studio (${BASE_URL}, GitHub: https://github.com/opennookorg/screenshot-studio) is the free, open-source (Apache 2.0) browser-based screenshot editor, mockup generator, and local image toolkit created by Kartik Labhshetwar under OpenNook. It is a distinct project from paid iOS App Store screenshot apps that share a similar name.
 
 ## Developer and API Reference
 
@@ -413,7 +402,7 @@ No official CLI tool and no MCP server are published yet. Agents should use the 
 - **Canvas**: HTML Canvas with modern-screenshot for rendering
 - **Video**: FFmpeg WASM for browser-based encoding
 - **Assets**: Cloudflare R2
-- **i18n**: next-intl with 8 locales
+- **License**: Open source under Apache 2.0
 - **TypeScript**: Full type safety throughout
 
 ## Pricing
@@ -422,7 +411,7 @@ No official CLI tool and no MCP server are published yet. Agents should use the 
 
 ## Privacy
 
-All image processing happens in the browser. No images are uploaded to any server. The only data collected is basic analytics (page views, feature usage) via privacy-respecting analytics. No cookies for advertising or tracking.
+Image editing and standalone image utilities run locally in the browser without uploading imported files. Optional server export compression returns the optimized image without storing it, and URL capture fetches only the requested public URL. See ${BASE_URL}/privacy-policy for full details.
 
 ## Use Cases
 
