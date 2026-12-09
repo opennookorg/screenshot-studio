@@ -30,6 +30,7 @@ const navCol1 = [
 
 const navCol2 = [
   { href: "/features", label: "Features" },
+  { href: "/features/auto-beautify", label: "Auto beautify" },
   { href: "/tools", label: "Image tools" },
   { href: "/compare", label: "Comparisons" },
   { href: "/for", label: "Who it is for" },
@@ -85,7 +86,7 @@ export function Footer({ brandName = "Screenshot Studio" }: FooterProps) {
         <div className="grid grid-cols-1 items-stretch gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
           <div className="flex h-full flex-col gap-6">
             <Link
-              href="/landing"
+              href="/"
               className="inline-flex w-fit items-center gap-2.5"
             >
               <Image
@@ -129,7 +130,7 @@ export function Footer({ brandName = "Screenshot Studio" }: FooterProps) {
               <a
                 href="https://usefulshelf.co/apps/screenshot-studio?utm_source=screenshot-studio&utm_medium=referral&utm_campaign=badge&utm_content=lime"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 <img
                   src="https://usefulshelf.co/badge/screenshot-studio.svg?theme=lime"

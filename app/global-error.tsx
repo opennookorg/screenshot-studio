@@ -180,7 +180,7 @@ export default function GlobalError({
                 Open Editor
               </a>
               <a
-                href="/landing"
+                href="/"
                 style={{
                   padding: "0.625rem 1.5rem",
                   borderRadius: "0.5rem",

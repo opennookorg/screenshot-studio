@@ -10,9 +10,9 @@ import { TOOLS_HUB_PATH } from '@/lib/seo/tools';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Remove Background from Image: Free',
+  title: 'Free Background Remover Online (No Upload, Browser AI)',
   description:
-    'Remove an image background in your browser and download a transparent PNG. Runs on your device with WebGPU. Free, no signup, no watermark.',
+    'Remove image backgrounds free in your browser with local WebGPU & WebAssembly AI (BiRefNet-lite). Full-resolution transparent PNG output. No upload, no signup, no watermark.',
   keywords: [
     'remove background',
     'remove background from image',
@@ -190,8 +190,8 @@ export default function RemoveBackgroundPage() {
       <main className="flex-1 px-6 pb-24 pt-16 sm:pt-20">
         <ToolHero
           name="Remove Background"
-          title="Remove Background from Image"
-          intro="Drop in a photo and get a transparent PNG back in seconds. The AI model runs on your own device, so your image is never uploaded. No signup, no watermark."
+          title="Free Background Remover Online (No Upload)"
+          intro="Drop in a photo and download a full-resolution transparent PNG in seconds. Powered by BiRefNet-lite running locally in your browser via WebGPU and WebAssembly—no image upload, no signup, no watermark."
         />
 
         <div className="mt-10 sm:mt-12">
@@ -231,6 +231,43 @@ export default function RemoveBackgroundPage() {
                   </p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section>
+            <SectionTitle>Local browser AI vs cloud background removers</SectionTitle>
+            <div className="mt-5 overflow-x-auto rounded-2xl ring-1 ring-inset ring-border">
+              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+                <thead className="bg-foreground/[0.03] text-xs uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Dimension</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Screenshot Studio</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Typical cloud tools</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">Image upload</th>
+                    <td className="px-4 py-3 text-muted-foreground">None (runs in browser via WebGPU/WASM)</td>
+                    <td className="px-4 py-3 text-muted-foreground">Uploaded to remote servers</td>
+                  </tr>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">Free output resolution</th>
+                    <td className="px-4 py-3 text-muted-foreground">Full original resolution PNG</td>
+                    <td className="px-4 py-3 text-muted-foreground">Capped preview (e.g. 0.25 MP) without credits</td>
+                  </tr>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">Account &amp; limits</th>
+                    <td className="px-4 py-3 text-muted-foreground">No signup, unlimited cutouts, open source</td>
+                    <td className="px-4 py-3 text-muted-foreground">Credit packs or monthly subscription</td>
+                  </tr>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">Offline support</th>
+                    <td className="px-4 py-3 text-muted-foreground">Works offline after one-time model cache</td>
+                    <td className="px-4 py-3 text-muted-foreground">Requires active internet connection</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
 

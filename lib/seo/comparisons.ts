@@ -1,7 +1,7 @@
 import { PRODUCT_FACTS, atLeast } from "@/lib/seo/product-facts";
 
 /** The date every competitor pricing and feature claim on /compare/* was last verified. */
-export const CLAIMS_CHECKED = "2026-09-20";
+export const CLAIMS_CHECKED = "2026-12-09";
 
 export const CLAIMS_CHECKED_LABEL = new Date(CLAIMS_CHECKED).toLocaleDateString(
   "en-US",
@@ -45,7 +45,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://pika.style",
     tagline:
       "Screenshot Studio includes 3D tilt, animations, and video export for free, where Pika Style puts tilt and background images on its Pro plan.",
-    metaTitle: "Screenshot Studio vs Pika Style: Free Alternative",
+    metaTitle: "Free Pika Style Alternative: Screenshot Studio vs Pika",
     metaDescription:
       `Compare Screenshot Studio vs Pika Style. Both beautify screenshots; Screenshot Studio includes 3D tilt, animations, video export, and ${atLeast(PRODUCT_FACTS.backgrounds)} backgrounds for free. No signup needed.`,
     keywords: [
@@ -107,7 +107,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://shots.so",
     tagline:
       "Shots.so is a polished mockup and animation tool with free and paid plans. Screenshot Studio does the same core jobs with every feature free, no account, and open source code.",
-    metaTitle: "Screenshot Studio vs Shots.so: Free Alternative",
+    metaTitle: "Free Shots.so Alternative: Open Source, No Watermark",
     metaDescription:
       `Compare Screenshot Studio vs Shots.so. Both make device mockups, 3D shots, and animations; Screenshot Studio is free with no tiers, open source, and adds a code image editor and ${atLeast(PRODUCT_FACTS.backgrounds)} backgrounds. No signup.`,
     keywords: [
@@ -170,7 +170,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://www.techsmith.com/snagit",
     tagline:
       "A free, browser-based alternative to Snagit for screenshot beautification and sharing.",
-    metaTitle: "Screenshot Studio vs Snagit: Free In-Browser",
+    metaTitle: "Free Snagit Alternative Online: Screenshot Studio vs Snagit",
     metaDescription:
       "Compare Screenshot Studio vs Snagit. Screenshot Studio is free and runs in your browser with gradient backgrounds, 3D effects, animations, and video export. No download required.",
     keywords: [
@@ -239,7 +239,7 @@ export const comparisons: ComparisonData[] = [
     tagline:
       "A free, cross-platform alternative to CleanShot X that runs in your browser.",
     metaTitle:
-      "Screenshot Studio vs CleanShot X: Free Alternative",
+      "Free CleanShot X Alternative (Browser): Screenshot Studio",
     metaDescription:
       "Compare Screenshot Studio vs CleanShot X. Screenshot Studio is free, cross-platform, and adds gradient backgrounds, 3D effects, animations, and video export. No macOS required.",
     keywords: [
@@ -305,7 +305,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://screely.app",
     tagline:
       "More backgrounds, effects, and export options than Screely, all free.",
-    metaTitle: "Screenshot Studio vs Screely: More Features, Free",
+    metaTitle: "Free Screely Alternative: Devices, 3D & Video Export",
     metaDescription:
       `Compare Screenshot Studio vs Screely. Both are free screenshot editors, but Screenshot Studio adds 3D effects, animations, video export, device frames, and ${atLeast(PRODUCT_FACTS.backgrounds)} backgrounds.`,
     keywords: [
@@ -365,7 +365,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://carbon.now.sh",
     tagline:
       "Carbon has more syntax themes and SVG export. Screenshot Studio adds gradient and pattern backgrounds, transparent PNGs, and a full screenshot and mockup editor for everything else.",
-    metaTitle: "Screenshot Studio vs Carbon: Free Code to Image",
+    metaTitle: "Free Carbon Alternative: Code to Image With Gradients",
     metaDescription:
       "Compare Screenshot Studio vs Carbon for code screenshots. Carbon has more themes and SVG export; Screenshot Studio adds gradient backgrounds, then browser mockups, 3D effects, and video in its main editor. Free, no signup.",
     keywords: [
@@ -426,7 +426,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://ray.so",
     tagline:
       "Ray.so has more themes. Screenshot Studio adds image and pattern backgrounds plus a full screenshot and mockup editor for frames, 3D, and video.",
-    metaTitle: "Screenshot Studio vs Ray.so: Free Code Images",
+    metaTitle: "Free Ray.so Alternative: Code Screenshots & Mockups",
     metaDescription:
       "Compare Screenshot Studio vs Ray.so for code screenshots. Ray.so has more themes; Screenshot Studio adds image and pattern backgrounds, then browser mockups, 3D effects, animations, and video in its main editor. Free, no signup.",
     keywords: [
@@ -489,7 +489,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://xnapper.com",
     tagline:
       "Screenshot Studio gives you Xnapper-style beautified screenshots in the browser, on any OS, with 3D effects, animations, and video export at no cost.",
-    metaTitle: "Screenshot Studio vs Xnapper: Free Online",
+    metaTitle: "Free Xnapper Alternative (Any OS): Online Beautifier",
     metaDescription:
       `Compare Screenshot Studio vs Xnapper. Xnapper is a paid macOS app; Screenshot Studio runs free in any browser with ${atLeast(PRODUCT_FACTS.backgrounds)} backgrounds, browser mockups, 3D effects, animations, and video export.`,
     keywords: [
@@ -550,7 +550,7 @@ export const comparisons: ComparisonData[] = [
     competitorUrl: "https://www.remove.bg",
     tagline:
       "Screenshot Studio removes backgrounds on your own device and gives you the full-resolution PNG for free, with no upload and no credits.",
-    metaTitle: "Screenshot Studio vs remove.bg: Free, No Upload",
+    metaTitle: "Free remove.bg Alternative: Full-Res, No Upload",
     metaDescription:
       "Screenshot Studio vs remove.bg: remove backgrounds on your device and download full-resolution transparent PNGs free. No upload, no credits, no signup.",
     keywords: [

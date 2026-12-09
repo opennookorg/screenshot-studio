@@ -140,20 +140,12 @@ const faqs = [
 
 const featureLinks = [
   {
-    href: "/guides/how-to-edit-screenshot-online",
-    label: "How to edit a screenshot",
+    href: "/blur-image",
+    label: "Blur or redact a screenshot",
   },
   {
-    href: "/guides/how-to-add-text-to-screenshot",
-    label: "Add text to a screenshot",
-  },
-  {
-    href: "/guides/how-to-annotate-screenshot",
-    label: "Annotate with arrows and shapes",
-  },
-  {
-    href: "/guides/how-to-blur-screenshot",
-    label: "Blur part of a screenshot",
+    href: "/features/auto-beautify",
+    label: "Auto beautify in one click",
   },
   {
     href: "/crop-image",
@@ -162,6 +154,14 @@ const featureLinks = [
   {
     href: "/resize-image",
     label: "Resize a screenshot",
+  },
+  {
+    href: "/guides/how-to-take-and-edit-screenshot",
+    label: "Screenshot shortcuts (Mac, Windows, Chromebook)",
+  },
+  {
+    href: "/guides/best-free-screenshot-editors-no-watermark",
+    label: "Best free screenshot editors (no watermark)",
   },
 ] as const;
 

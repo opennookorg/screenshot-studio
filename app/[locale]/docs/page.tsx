@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Navigation } from "@/components/landing/Navigation";
 import { Footer } from "@/components/landing/Footer";
-import { OG_DEFAULTS } from "@/lib/seo/metadata";
+import { OG_DEFAULTS, SITE_URL } from "@/lib/seo/metadata";
 import {
   INTER,
   cardSurface,
@@ -11,9 +11,9 @@ import {
 } from "@/lib/seo/docs-shared";
 
 export const metadata: Metadata = {
-  title: "Screenshot Studio API Documentation",
+  title: "Free Website Screenshot API Docs (No API Key, OpenAPI 3.1)",
   description:
-    "Screenshot Studio API docs: endpoints, request and response schemas, rate limits, JSON error codes, and the OpenAPI 3.1 spec. No API key required.",
+    "Free website screenshot capture and image export API docs: POST /api/screenshot with no API key required, OpenAPI 3.1 spec, rate limits, and typed JSON error codes.",
   keywords: [
     "Screenshot Studio API",
     "Screenshot Studio API docs",
@@ -194,8 +194,34 @@ const RESOURCES = [
 ];
 
 export default function DocsPage() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "API Documentation", item: `${SITE_URL}/docs` },
+        ],
+      },
+      {
+        "@type": "TechArticle",
+        headline: "Free Website Screenshot API Documentation (No API Key)",
+        description:
+          "Public website screenshot capture and image export API with OpenAPI 3.1 spec, per-IP rate limits, and typed JSON error responses.",
+        url: `${SITE_URL}/docs`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Navigation />
 
       <main className="mx-auto max-w-3xl flex-1 px-6 pb-16 pt-28 sm:pb-24">

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { Navigation } from "@/components/landing/Navigation";
 import { Footer } from "@/components/landing/Footer";
 import Link from "next/link";
-import { OG_DEFAULTS } from "@/lib/seo/metadata";
+import { OG_DEFAULTS, SITE_URL } from "@/lib/seo/metadata";
 import {
   PaintBoardIcon,
   ColorsIcon,
@@ -132,8 +132,35 @@ const features = [
 ];
 
 export default function ForDesignersPage() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "For Designers", item: `${SITE_URL}/for/designers` },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Screenshot Studio for Designers",
+        url: `${SITE_URL}/for/designers`,
+        applicationCategory: "DesignApplication",
+        operatingSystem: "Any (Web Browser)",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        audience: { "@type": "Audience", audienceType: "UI/UX Designers" },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Navigation />
 
       <section className="relative overflow-hidden pt-32 pb-20">

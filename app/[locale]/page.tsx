@@ -395,13 +395,21 @@ export default function StartPage() {
             </div>
 
             <p className="mt-6 text-center text-xs text-muted-foreground sm:text-sm">
-              A little inspiration?{" "}
+              Want one-click styling? Try{" "}
               <Link
-                href="/landing"
+                href="/features/auto-beautify"
                 className="text-foreground underline underline-offset-4"
               >
-                See how it works
+                Auto Beautify
+              </Link>{" "}
+              or{" "}
+              <Link
+                href="/features"
+                className="text-foreground underline underline-offset-4"
+              >
+                explore all features
               </Link>
+              .
             </p>
           </section>
 

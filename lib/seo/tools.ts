@@ -45,7 +45,11 @@ export interface ToolDefinition {
   features: string[];
   faqs: ToolFaq[];
   /** Prose sections rendered between the feature list and the FAQ. */
-  sections?: { heading: string; body: string }[];
+  sections?: {
+    heading: string;
+    body: string;
+    table?: { headers: string[]; rows: string[][] };
+  }[];
   /** Slugs of related tools, for internal linking. */
   related: string[];
   /** Primary tools lead the hub grid and carry higher sitemap priority. */
@@ -76,8 +80,8 @@ export const TOOLS: ToolDefinition[] = [
     slug: "/compress-image",
     engine: "compress",
     name: "Compress Image",
-    h1: "Compress Image",
-    title: "Compress Image Online: Free, No Upload",
+    h1: "Compress Image Online (No Upload)",
+    title: "Compress Image Online Without Losing Quality (No Upload)",
     description:
       "Shrink JPG, PNG, and WebP files in your browser. Batch compression with a live size preview. Free, no signup, no watermark, no upload.",
     keywords: [
@@ -200,8 +204,8 @@ export const TOOLS: ToolDefinition[] = [
     slug: "/resize-image",
     engine: "resize",
     name: "Resize Image",
-    h1: "Resize Image",
-    title: "Resize Image: Passport & Social Sizes",
+    h1: "Resize Image Online (Instagram, Passport & Pixels)",
+    title: "Resize Image Online: Instagram, Passport & KB Limit",
     description:
       "Resize images online to exact pixels or ready-made sizes like passport photos and Instagram posts. Set a max file size. Free, no signup, no upload.",
     keywords: [
@@ -281,8 +285,8 @@ export const TOOLS: ToolDefinition[] = [
     slug: "/crop-image",
     engine: "crop",
     name: "Crop Image",
-    h1: "Crop Image",
-    title: "Crop Image Online: Freehand & Ratios",
+    h1: "Crop Image Online: Freehand & Ratios",
+    title: "Freehand & Aspect Ratio Crop Image Online (No Upload)",
     description:
       "Crop an image by dragging a selection, typing exact pixels, or drawing any shape by hand for a transparent cutout. Free, in your browser, no upload.",
     keywords: [
@@ -412,11 +416,11 @@ export const TOOLS: ToolDefinition[] = [
   {
     slug: "/blur-image",
     engine: "blur",
-    name: "Blur Image",
-    h1: "Blur Image",
-    title: "Blur Image Online: Mosaic, Frost & Redact",
+    name: "Blur & Redact Image",
+    h1: "Blur & Redact Screenshot Online",
+    title: "Blur & Redact Screenshot Online (Free, No Upload)",
     description:
-      "Blur, pixelate, frost, or redact parts of an image or the whole photo in your browser. Multiple blur styles, radius controls, and freehand brush. Free, no upload.",
+      "Blur, pixelate, frost, or permanently redact sensitive info in a screenshot or photo in your browser. Gaussian, Mosaic, Box, Frosted glare, and Solid black-out. Free, no upload.",
     keywords: [
       "blur image",
       "blur image online",
@@ -471,8 +475,18 @@ export const TOOLS: ToolDefinition[] = [
         body: "Drop in a PNG, JPG, WebP, or AVIF file. Drag directly across the image to add a blur region, or switch to Whole image to soften the entire frame. Pick a style (Gaussian, Mosaic, Box, Frosted, or Solid), dial in the radius or block size, and adjust corner radius or edge feather as needed. Hold Compare to inspect the original, then click Blur image to render at full source resolution and download.",
       },
       {
-        heading: "Choosing a blur style",
+        heading: "Choosing a blur or redaction style",
         body: "Gaussian blur gives a smooth photographic falloff and works well for backgrounds and faces. Mosaic averages pixels into crisp square blocks, which reads clearly as intentional redaction in documentation screenshots. Box blur applies a uniform flat average. Frosted adds a subtle glass sheen and frost lift over the blur. Solid replaces the area with an opaque colour block when you want zero residual signal.",
+        table: {
+          headers: ["Style", "Reversible?", "Best for"],
+          rows: [
+            ["Solid redact", "No (original pixels destroyed)", "API keys, passwords, account IDs, legal/PII redaction"],
+            ["Mosaic pixelate", "Hard at large block sizes", "Emails, usernames, and dashboards in docs screenshots"],
+            ["Gaussian blur", "Weak at tiny radii; strong at high radii", "Faces, photo backgrounds, and visual depth"],
+            ["Frosted glare", "Soft decorative concealment", "UI previews, spoiler cards, and marketing shots"],
+            ["Box blur", "Uniform pixel average", "Clean flat softening of secondary UI panels"],
+          ],
+        },
       },
     ],
     related: ["/crop-image", "/compress-image", "/resize-image"],

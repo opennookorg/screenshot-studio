@@ -10,9 +10,9 @@ import { TOOLS_HUB_PATH } from '@/lib/seo/tools';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Compress Video Online: Free, No Upload',
+  title: 'Compress Video in Browser: FFmpeg WASM (Free, No Upload)',
   description:
-    'Reduce video file size in your browser. Pick a quality level or a target size in MB, and download an MP4. Free, no signup, no watermark, no upload.',
+    'Compress MP4, MOV, or WebM videos locally in your browser with FFmpeg WebAssembly. Hit exact target sizes (10 MB Discord, 25 MB email) with no upload, signup, or watermark.',
   keywords: [
     'compress video',
     'video compressor',
@@ -190,8 +190,8 @@ export default function CompressVideoPage() {
       <main className="flex-1 px-6 pb-24 pt-16 sm:pt-20">
         <ToolHero
           name="Compress Video"
-          title="Compress Video"
-          intro="Make a video smaller without sending it anywhere. Pick a quality level or type the size you need, like 25 MB, and download an MP4 that plays everywhere. No signup, no watermark."
+          title="Compress Video in Browser (FFmpeg WASM)"
+          intro="Shrink MP4, MOV, WebM, and MKV files locally using FFmpeg compiled to WebAssembly—your video is never uploaded. Choose a quality preset or set an exact target size in MB. Free, no signup, no watermark."
           parent={{ href: TOOLS_HUB_PATH, label: 'Tools' }}
         />
 
@@ -232,6 +232,43 @@ export default function CompressVideoPage() {
                   </p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section>
+            <SectionTitle>Common platform video upload limits</SectionTitle>
+            <div className="mt-5 overflow-x-auto rounded-2xl ring-1 ring-inset ring-border">
+              <table className="w-full min-w-[460px] border-collapse text-left text-sm">
+                <thead className="bg-foreground/[0.03] text-xs uppercase tracking-wider text-muted-foreground">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-medium">Platform</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Upload limit</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Recommended target size</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">Discord (free)</th>
+                    <td className="px-4 py-3 text-muted-foreground">10 MB</td>
+                    <td className="px-4 py-3 text-muted-foreground">9.5 MB (720p for clips over 45s)</td>
+                  </tr>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">GitHub Issues &amp; PRs</th>
+                    <td className="px-4 py-3 text-muted-foreground">10 MB</td>
+                    <td className="px-4 py-3 text-muted-foreground">9.5 MB (remove audio for silent UI demos)</td>
+                  </tr>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">Gmail / Outlook attachment</th>
+                    <td className="px-4 py-3 text-muted-foreground">25 MB (20 MB Outlook)</td>
+                    <td className="px-4 py-3 text-muted-foreground">19–24 MB</td>
+                  </tr>
+                  <tr className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium text-foreground">WhatsApp (inline video)</th>
+                    <td className="px-4 py-3 text-muted-foreground">16 MB</td>
+                    <td className="px-4 py-3 text-muted-foreground">15 MB</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
 

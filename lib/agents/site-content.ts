@@ -1,4 +1,5 @@
 import { claimsNote, comparisons, type ComparisonData } from "@/lib/seo/comparisons";
+import { guides, type Guide } from "@/lib/seo/guides";
 import { SITE_URL } from "@/lib/seo/metadata";
 import { atLeast, PRODUCT_FACTS } from "@/lib/seo/product-facts";
 import { TOOLS, TOOLS_HUB_PATH } from "@/lib/seo/tools";
@@ -50,10 +51,70 @@ export const AGENT_PAGES: AgentPage[] = [
     ],
   },
   {
-    path: "/landing",
-    title: "Screenshot Studio - Product Overview",
+    path: "/mockup-generator",
+    title: "Free Online Mockup Generator for Screenshots - Screenshot Studio",
     summary:
-      "Product landing page: what Screenshot Studio does, who it is for, and how it compares to paid screenshot beautifiers.",
+      "Place screenshots inside iPhone 17 Pro, MacBook Pro, Apple Watch, or Safari and Chrome frames with 3D angles and multi-device layouts (up to 6 devices). Runs in the browser with no signup and no watermark.",
+    points: [
+      `${PRODUCT_FACTS.deviceMockups} iPhone, MacBook, and Apple Watch mockups (flat and 3D angles)`,
+      "Safari and Chrome browser frames (light and dark), plus macOS, Windows, and Arc window frames",
+      "Multi-device layouts: Center Stage, Editorial Offset, Duo Split, Duo Depth, Trio Fan, and Product Suite",
+      `Export PNG, JPEG, or WebP up to ${PRODUCT_FACTS.maxExportScale}x, or animate to MP4, WebM, and GIF`,
+    ],
+  },
+  {
+    path: "/store-screenshots",
+    title: "App Store & Google Play Screenshot Maker - Screenshot Studio",
+    summary:
+      "Build coordinated App Store and Google Play screenshot sets in your browser with 6 templates, editable headings, device frames, and exact 1320x2868 iPhone 6.9-inch export. Free, open source, no signup, no watermark.",
+    points: [
+      "Exports exact 1320x2868 PNGs for iPhone 6.9-inch App Store Connect listings",
+      "6 layout templates: Classic, Hero, Editorial, Offset, Duo, and Minimal",
+      "Up to 10 coordinated slides per project, saved locally in browser storage",
+      "Additional iPhone 6.5-inch, 5.5-inch, iPad Pro, and Google Play 9:16/16:9 presets available in /editor and /resize-image",
+    ],
+    sections: [
+      {
+        heading: "2026 App Store and Google Play screenshot sizes",
+        body: [
+          "| Store & device | Portrait (px) | Landscape (px) | Tool |",
+          "| --- | --- | --- | --- |",
+          "| iPhone 6.9-inch (required) | 1320 x 2868 | 2868 x 1320 | /store-screenshots |",
+          "| iPhone 6.5-inch | 1284 x 2778 | 2778 x 1284 | /editor (App Store preset) |",
+          "| iPhone 5.5-inch | 1242 x 2208 | 2208 x 1242 | /editor (App Store preset) |",
+          "| iPad Pro 13-inch / 12.9-inch | 2048 x 2732 | 2732 x 2048 | /editor (App Store preset) |",
+          "| Google Play phone (9:16) | 1080 x 1920 | 1920 x 1080 | /editor (9:16 / 16:9 preset) |",
+        ].join("\n"),
+      },
+    ],
+  },
+  {
+    path: "/compare",
+    title: "Screenshot Studio Comparisons - Free Alternatives",
+    summary:
+      "Side-by-side feature and pricing comparisons of Screenshot Studio against Shots.so, Pika Style, Screely, CleanShot X, Snagit, Xnapper, Carbon, Ray.so, and remove.bg.",
+    points: comparisons.map(
+      (comparison) =>
+        `Free ${comparison.competitorName} alternative: /compare/${comparison.slug}`,
+    ),
+  },
+  {
+    path: "/for",
+    title: "Who Screenshot Studio Is For",
+    summary:
+      "Dedicated workflows for developers (READMEs, docs, code images), marketers (social launches, Product Hunt, ads), and designers (UI mockups and portfolios).",
+    points: [
+      "For Developers: /for/developers",
+      "For Marketers: /for/marketers",
+      "For Designers: /for/designers",
+    ],
+  },
+  {
+    path: "/guides",
+    title: "Screenshot Guides, Size Specs, and Tool Roundups - Screenshot Studio",
+    summary:
+      "Curated tool roundups with verified prices and limits plus exact 2026 screenshot size specifications for Instagram and App Store Connect.",
+    points: guides.map((guide) => `${guide.title}: /guides/${guide.slug}`),
   },
   {
     path: "/free-screenshot-editor",
@@ -342,13 +403,90 @@ for (const comparison of comparisons) {
   });
 }
 
+function guideSections(guide: Guide): AgentSection[] {
+  if (guide.kind === "roundup") {
+    return [
+      { heading: "Short answer", body: guide.answer },
+      {
+        heading: "Quick comparison",
+        body: [
+          "| Tool | Best for | Price | Platform |",
+          "| --- | --- | --- | --- |",
+          ...guide.tools.map(
+            (tool) =>
+              `| ${cell(tool.name)} | ${cell(tool.bestFor)} | ${cell(tool.price)} | ${cell(tool.platform)} |`,
+          ),
+        ].join("\n"),
+      },
+      ...guide.tools.map((tool) => ({
+        heading: tool.name,
+        body: `${tool.summary}\n\n**Limitations:** ${tool.limitations}`,
+      })),
+      renderFaqSection(
+        guide.faqs.map((faq) => ({ question: faq.q, answer: faq.a })),
+      ),
+    ];
+  }
+
+  return [
+    { heading: "Short answer", body: guide.answer },
+    {
+      heading: "Step by step",
+      body: guide.steps
+        .map((step, index) => `${index + 1}. **${step.title}**: ${step.body}`)
+        .join("\n"),
+    },
+    ...guide.sections.map((section) => {
+      const parts: string[] = [...section.paragraphs];
+      if (section.table) {
+        parts.push(
+          [
+            `| ${section.table.headers.map(cell).join(" | ")} |`,
+            `| ${section.table.headers.map(() => "---").join(" | ")} |`,
+            ...section.table.rows.map(
+              (row) => `| ${row.map(cell).join(" | ")} |`,
+            ),
+          ].join("\n"),
+        );
+      }
+      if (section.bullets?.length) {
+        parts.push(section.bullets.map((bullet) => `- ${bullet}`).join("\n"));
+      }
+      return { heading: section.heading, body: parts.join("\n\n") };
+    }),
+    renderFaqSection(
+      guide.faqs.map((faq) => ({ question: faq.q, answer: faq.a })),
+    ),
+  ];
+}
+
+for (const guide of guides) {
+  AGENT_PAGES.push({
+    path: `/guides/${guide.slug}`,
+    title: `${guide.title} - Screenshot Studio`,
+    summary: guide.metaDescription,
+    sections: guideSections(guide),
+  });
+}
+
 for (const tool of TOOLS) {
   AGENT_PAGES.push({
     path: tool.slug,
     title: `${tool.title} - Screenshot Studio`,
-    summary: `${tool.intro} Runs entirely in the browser: the image is decoded, processed, and re-encoded locally and never uploaded. Free, no signup, no watermark.`,
+    summary: `${tool.intro} Runs locally in the browser using Canvas and Web Workers without uploading files. Free, no signup, no watermark.`,
     points: tool.features,
-    sections: [...(tool.sections ?? []), renderFaqSection(tool.faqs)],
+    sections: [
+      ...(tool.sections ?? []).map((section) => {
+        if (!section.table) return { heading: section.heading, body: section.body };
+        const tableMd = [
+          `| ${section.table.headers.map(cell).join(" | ")} |`,
+          `| ${section.table.headers.map(() => "---").join(" | ")} |`,
+          ...section.table.rows.map((row) => `| ${row.map(cell).join(" | ")} |`),
+        ].join("\n");
+        return { heading: section.heading, body: `${section.body}\n\n${tableMd}` };
+      }),
+      renderFaqSection(tool.faqs),
+    ],
   });
 }
 

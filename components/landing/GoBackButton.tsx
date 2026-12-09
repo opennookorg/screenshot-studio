@@ -44,7 +44,7 @@ export function GoBackButton(): React.JSX.Element {
       return;
     }
 
-    window.location.assign("/landing");
+    window.location.assign("/");
   };
 
   return (

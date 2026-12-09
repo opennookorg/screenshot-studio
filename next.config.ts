@@ -3,6 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
+const RETIRED_LOCALES = "es|fr|de|ja|pt|ko|zh";
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
@@ -18,7 +20,7 @@ const nextConfig: NextConfig = {
 
   // Enable SharedArrayBuffer for multi-threaded FFmpeg WASM
   // Requires Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy
-  // Only applied to editor routes — applying globally breaks YouTube embeds on landing page
+  // Only applied to editor/tool routes — applying globally breaks embeds
   async headers() {
     return [
       // Security and SEO headers for all pages
@@ -32,6 +34,13 @@ const nextConfig: NextConfig = {
           { key: "Vary", value: "Accept" },
         ],
       },
+      // Keep API routes out of search indexes even if discovered directly
+      {
+        source: "/api/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
       // COOP/COEP for editor routes (FFmpeg WASM)
       {
         source: "/editor/:path*",
@@ -40,17 +49,10 @@ const nextConfig: NextConfig = {
           { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
         ],
       },
-      {
-        source: "/home",
-        headers: [
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-          { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
-        ],
-      },
       // Cross-origin isolation lets the background remover run ONNX WASM
       // multi-threaded. credentialless still allows the Hugging Face model fetch.
       {
-        source: "/:locale(es|fr|de|ja|pt|ko|zh)?/remove-background",
+        source: "/remove-background",
         headers: [
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
@@ -59,7 +61,7 @@ const nextConfig: NextConfig = {
       // Same isolation as the editor, so the video compressor gets the
       // multi-threaded FFmpeg core instead of the much slower single thread.
       {
-        source: "/:locale(es|fr|de|ja|pt|ko|zh)?/compress-video",
+        source: "/compress-video",
         headers: [
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
@@ -80,6 +82,7 @@ const nextConfig: NextConfig = {
         source: "/_next/static/:path*",
         headers: [
           { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
     ];
@@ -88,6 +91,92 @@ const nextConfig: NextConfig = {
   // Permanent redirects for SEO (301)
   async redirects() {
     return [
+      // Enforce canonical www host so apex and www never split equity
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "screenshot-studio.com" }],
+        destination: "https://www.screenshot-studio.com/:path*",
+        statusCode: 301,
+      },
+      // Retire duplicate /landing page in favor of canonical homepage
+      {
+        source: "/landing",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: `/:locale(${RETIRED_LOCALES})/landing`,
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: `/:locale(${RETIRED_LOCALES})/home`,
+        destination: "/editor",
+        statusCode: 301,
+      },
+      {
+        source: `/:locale(${RETIRED_LOCALES})/features/background-remover`,
+        destination: "/remove-background",
+        statusCode: 301,
+      },
+      // Retire untranslated non-English locale routes (previously noindexed)
+      {
+        source: `/:locale(${RETIRED_LOCALES})`,
+        destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: `/:locale(${RETIRED_LOCALES})/:path*`,
+        destination: "/:path*",
+        statusCode: 301,
+      },
+      // Retire thin/cannibalizing how-to guides to their canonical tool/feature pages
+      {
+        source: "/guides/how-to-edit-screenshot-online",
+        destination: "/free-screenshot-editor",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-add-text-to-screenshot",
+        destination: "/free-screenshot-editor",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-annotate-screenshot",
+        destination: "/free-screenshot-editor",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-blur-screenshot",
+        destination: "/blur-image",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-beautify-screenshots",
+        destination: "/features/screenshot-beautifier",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-animate-screenshots",
+        destination: "/features/animation-maker",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-make-3d-screenshot",
+        destination: "/features/3d-effects",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-put-screenshot-in-iphone-mockup",
+        destination: "/mockup-generator",
+        statusCode: 301,
+      },
+      {
+        source: "/guides/how-to-add-browser-frame-to-screenshot",
+        destination: "/features/browser-mockups",
+        statusCode: 301,
+      },
+      // Legacy paths and stale manifest icon URLs
       {
         source: "/features/background-remover",
         destination: "/remove-background",
@@ -113,6 +202,21 @@ const nextConfig: NextConfig = {
         destination: "/guides/:slug*",
         statusCode: 301,
       },
+      {
+        source: "/icon",
+        destination: "/favicon-32x32.png",
+        statusCode: 301,
+      },
+      {
+        source: "/apple-icon",
+        destination: "/apple-touch-icon.png",
+        statusCode: 301,
+      },
+      {
+        source: "/llm.txt",
+        destination: "/llms.txt",
+        statusCode: 301,
+      },
     ];
   },
 
@@ -122,18 +226,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const r2Url = process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
     return {
-      beforeFiles: [
-        {
-          source: "/guides",
-          destination:
-            "https://o--dfb8769c-6039-46cd-8425-71c74b77f43f.outrankblog.com/",
-        },
-        {
-          source: "/guides/:path*",
-          destination:
-            "https://o--dfb8769c-6039-46cd-8425-71c74b77f43f.outrankblog.com/:path*",
-        },
-      ],
+      beforeFiles: [],
       afterFiles: [
         {
           source: "/llms.txt",
