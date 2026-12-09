@@ -6,6 +6,7 @@
  */
 
 export * from "./types";
+export * from "./blur";
 export * from "./format";
 export * from "./geometry";
 export * from "./freehand";

@@ -250,6 +250,29 @@ function CompressVideoPreview() {
   );
 }
 
+function BlurPreview() {
+  return (
+    <Well gradient={gradientColors.cyan_blue_purple}>
+      <span className={cn("relative block h-[104px] w-[168px] overflow-hidden rounded-lg bg-white p-2.5", PREVIEW_SHADOW)}>
+        <span className="flex flex-col gap-1.5">
+          <span className="h-2 w-20 rounded-full bg-neutral-300" />
+          <span className="h-2 w-28 rounded-full bg-neutral-200" />
+          <span className="mt-1 flex items-center gap-1.5">
+            <span className="h-6 flex-1 rounded-md bg-indigo-500/25" />
+            <span className="h-6 w-12 rounded-md bg-neutral-200" />
+          </span>
+          <span className="h-2 w-24 rounded-full bg-neutral-200" />
+        </span>
+        <span
+          className={cn(
+            "absolute inset-x-3 top-[38%] h-8 rounded-lg border border-white/80 bg-white/40 backdrop-blur-[5px] shadow-sm transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]",
+          )}
+        />
+      </span>
+    </Well>
+  );
+}
+
 const TASKS = [
   {
     href: "/compress-image",
@@ -280,6 +303,12 @@ const TASKS = [
     title: "Rotate and flip",
     description: "Turn images 90 degrees or mirror them, in bulk.",
     preview: <RotatePreview />,
+  },
+  {
+    href: "/blur-image",
+    title: "Blur an image",
+    description: "Gaussian, mosaic, frosted glare, or solid redaction on any area.",
+    preview: <BlurPreview />,
   },
   {
     href: REMOVE_BACKGROUND.slug,

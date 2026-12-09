@@ -9,6 +9,8 @@
  * Nothing here touches the network. Files never leave the browser.
  */
 
+import type { BlurOptions } from "./blur";
+
 export type RasterFormat = "png" | "jpeg" | "webp" | "avif";
 
 /** Formats we can always decode via createImageBitmap in every target browser. */
@@ -108,6 +110,8 @@ export interface ProcessOptions {
   mask?: Point[] | null;
   /** Brush strokes that erase to transparent. Same alpha caveat as `mask`. */
   erase?: EraseStroke[] | null;
+  /** Selective or full-image blur, mosaic, frosted glare, or redaction. */
+  blur?: BlurOptions | null;
   transform?: TransformOptions | null;
   resize?: ResizeOptions | null;
   encode: EncodeOptions;

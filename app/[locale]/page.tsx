@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight01Icon,
   ArrowShrinkIcon,
+  BlurIcon,
   CropIcon,
   EraserIcon,
   Image02Icon,
@@ -243,6 +244,7 @@ const QUICK_TOOLS = [
   { href: "/convert-image", label: "Convert", icon: RepeatIcon },
   { href: "/resize-image", label: "Resize", icon: Image02Icon },
   { href: "/crop-image", label: "Crop", icon: CropIcon },
+  { href: "/blur-image", label: "Blur", icon: BlurIcon },
   { href: "/remove-background", label: "Remove background", icon: EraserIcon },
 ];
 

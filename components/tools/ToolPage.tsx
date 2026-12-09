@@ -14,6 +14,10 @@ const CropWorkspace = dynamic(() =>
   import("./CropWorkspace").then((mod) => mod.CropWorkspace),
 );
 
+const BlurWorkspace = dynamic(() =>
+  import("./BlurWorkspace").then((mod) => mod.BlurWorkspace),
+);
+
 interface ToolPageProps {
   tool: ToolDefinition;
 }
@@ -37,6 +41,8 @@ export function ToolPage({ tool }: ToolPageProps) {
         <div className="mt-10 sm:mt-12">
           {tool.engine === "crop" ? (
             <CropWorkspace tool={tool} />
+          ) : tool.engine === "blur" ? (
+            <BlurWorkspace tool={tool} />
           ) : (
             <ToolWorkspace tool={tool} />
           )}

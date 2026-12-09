@@ -12,7 +12,7 @@
 
 import type { RasterFormat } from "@/lib/image-tools/types";
 
-export type ToolEngine = "compress" | "convert" | "resize" | "crop" | "rotate";
+export type ToolEngine = "compress" | "convert" | "resize" | "crop" | "rotate" | "blur";
 
 export interface ToolFaq {
   question: string;
@@ -407,6 +407,75 @@ export const TOOLS: ToolDefinition[] = [
       },
     ],
     related: ["/crop-image", "/resize-image", "/convert-image"],
+    primary: true,
+  },
+  {
+    slug: "/blur-image",
+    engine: "blur",
+    name: "Blur Image",
+    h1: "Blur Image",
+    title: "Blur Image Online: Mosaic, Frost & Redact",
+    description:
+      "Blur, pixelate, frost, or redact parts of an image or the whole photo in your browser. Multiple blur styles, radius controls, and freehand brush. Free, no upload.",
+    keywords: [
+      "blur image",
+      "blur image online",
+      "blur part of image",
+      "pixelate image",
+      "mosaic blur",
+      "censor image online",
+      "redact screenshot",
+      "frosted glass blur",
+      "blur face online",
+      "blur background online",
+      "blur image without uploading",
+      "free image blur tool",
+    ],
+    intro:
+      "Hide emails, API keys, faces, or backgrounds without uploading your image. Drag rectangles, ovals, or freehand brush strokes, pick Gaussian, Mosaic, Box, Frosted glare, or Solid redaction, and export at full resolution.",
+    features: [
+      "Five blur styles: Gaussian, Mosaic pixelate, Box blur, Frosted glare, and Solid redact",
+      "Rectangle, oval, freehand brush, and whole-image blur modes",
+      "Adjustable blur radius, block size, corner radius, edge feather, and glare sheen",
+      "Invert option to keep selected areas sharp and blur the background",
+      "Live preview with hold-to-compare and full undo/redo",
+      "Processed at full source resolution in your browser, no upload",
+    ],
+    faqs: [
+      {
+        question: "Which blur style is safest for hiding sensitive text?",
+        answer:
+          "Solid redaction replaces pixels completely so nothing can be reconstructed. For a softer look, a large Mosaic block size or strong Gaussian radius hides emails, phone numbers, and API keys cleanly. Avoid very small radii on high-contrast text.",
+      },
+      {
+        question: "Can I blur only specific parts of a screenshot?",
+        answer:
+          "Yes. In Select areas mode, drag rectangles or ovals over each area you want to hide, or switch to the Brush tool to paint blur freehand. Each region keeps its own style, radius, corner radius, and feather.",
+      },
+      {
+        question: "How do I blur the background while keeping the subject sharp?",
+        answer:
+          "Draw one or more regions around the subject you want to keep clear, then turn on Blur outside selection. Everything outside your regions is blurred using the active style and radius.",
+      },
+      {
+        question: "Does the exported image match the preview?",
+        answer:
+          "Yes. Both the preview and the final export run the same pixel-based blur engine directly on RGBA data rather than relying on browser CSS filters, so Gaussian, Mosaic, Box, Frosted, and Solid outputs look identical across Chrome, Firefox, and Safari.",
+      },
+      PRIVACY_FAQ,
+      FREE_FAQ,
+    ],
+    sections: [
+      {
+        heading: "How to blur an image",
+        body: "Drop in a PNG, JPG, WebP, or AVIF file. Drag directly across the image to add a blur region, or switch to Whole image to soften the entire frame. Pick a style (Gaussian, Mosaic, Box, Frosted, or Solid), dial in the radius or block size, and adjust corner radius or edge feather as needed. Hold Compare to inspect the original, then click Blur image to render at full source resolution and download.",
+      },
+      {
+        heading: "Choosing a blur style",
+        body: "Gaussian blur gives a smooth photographic falloff and works well for backgrounds and faces. Mosaic averages pixels into crisp square blocks, which reads clearly as intentional redaction in documentation screenshots. Box blur applies a uniform flat average. Frosted adds a subtle glass sheen and frost lift over the blur. Solid replaces the area with an opaque colour block when you want zero residual signal.",
+      },
+    ],
+    related: ["/crop-image", "/compress-image", "/resize-image"],
     primary: true,
   },
 ];

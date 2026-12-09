@@ -15,6 +15,7 @@ import {
   dimensionsAfterRotation,
 } from "./geometry";
 import { clampQuality, isLossy, mimeFor, supportsTransparency } from "./format";
+import { applyBlurToCanvas } from "./blur";
 import { encodeAvif } from "./avif";
 import { encodeWithinLimit } from "./size-limit";
 import type {
@@ -320,6 +321,10 @@ export async function processBitmap(
     options.mask ?? null,
     options.erase ?? []
   );
+
+  if (options.blur) {
+    applyBlurToCanvas(canvas, options.blur);
+  }
 
   const rotated: Dimensions = {
     width: (canvas as { width: number }).width,
